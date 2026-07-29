@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "images": "node scripts/fetch-images.mjs"
+    "images": "node scripts/fetch-images.mjs",
+    "images:ai": "node scripts/generate-images.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
