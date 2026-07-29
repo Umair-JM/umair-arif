@@ -1,0 +1,39 @@
+---
+import { url } from '../lib/site';
+const {
+  line1 = "Good style isn't rushed.",
+  line2 = 'Neither is the journey towards it.',
+  eyebrow = 'When you are ready',
+} = Astro.props;
+---
+
+<section class="cta section--ink section--lg">
+  <div class="wrap wrap--mid">
+    <div class="cta__inner" data-reveal>
+      <p class="eyebrow">{eyebrow}</p>
+      <p class="cta__line">{line1}</p>
+      <p class="cta__line cta__line--soft">{line2}</p>
+
+      <div class="btn-row cta__actions">
+        <a class="btn btn--light" href={url('/consultation/')}>Book a Consultation</a>
+        <a class="btn btn--light-ghost" href={url('/connect/')}>Let's Connect</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta__inner { display: grid; gap: var(--s-4); justify-items: center; text-align: center; }
+
+  .cta__line {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 1.2rem + 3.6vw, 4.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    max-width: 20ch;
+  }
+  .cta__line--soft { color: color-mix(in oklab, var(--ivory) 62%, transparent); }
+
+  .cta__actions { justify-content: center; margin-top: var(--s-7); }
+</style>

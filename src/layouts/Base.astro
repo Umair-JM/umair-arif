@@ -1,0 +1,119 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { site, url } from '../lib/site';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  overHero?: boolean;
+  ogImage?: string;
+}
+
+const { title, description = site.description, overHero = false, ogImage } = Astro.props;
+const fullTitle = title === 'Home' ? `${site.name} — ${site.role}, Dubai` : `${title} — ${site.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#f8f6f2" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={new URL(ogImage, Astro.site)} />}
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} — Journal`} href={url('/journal/rss.xml')} />
+
+    <ClientRouter fallback="swap" />
+
+    <!-- Blocking and tiny: marks JS as available before first paint so the
+         scroll-reveal styles only apply when something can undo them. -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: site.name,
+        jobTitle: site.role,
+        description: site.description,
+        url: Astro.site?.href,
+        worksFor: { '@type': 'Organization', name: 'Collars & Cuffs' },
+        address: { '@type': 'PostalAddress', addressLocality: 'Dubai', addressCountry: 'AE' },
+        sameAs: [site.linkedin],
+      })}
+    />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Nav overHero={overHero} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      // One observer drives every fade/settle on the page. Elements reveal once
+      // and are then released, so nothing keeps recalculating during scroll.
+      const reveal = () => {
+        const targets = document.querySelectorAll('[data-reveal]:not(.is-in)');
+        if (!targets.length) return;
+
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          targets.forEach((el) => el.classList.add('is-in'));
+          return;
+        }
+
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.06 },
+        );
+
+        targets.forEach((el) => io.observe(el));
+      };
+
+      reveal();
+      document.addEventListener('astro:page-load', reveal);
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  /* View transitions: pages cross-dissolve rather than cut. */
+  @view-transition { navigation: auto; }
+
+  ::view-transition-old(root) { animation: vt-out 0.28s cubic-bezier(0.4, 0, 1, 1) both; }
+  ::view-transition-new(root) { animation: vt-in 0.42s cubic-bezier(0, 0, 0.2, 1) both; }
+
+  @keyframes vt-out { to { opacity: 0; } }
+  @keyframes vt-in { from { opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  }
+
+  main:focus { outline: none; }
+</style>

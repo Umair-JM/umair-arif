@@ -1,0 +1,80 @@
+---
+import { nav, site, url } from '../lib/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="foot">
+  <div class="wrap wrap--full">
+    <hr class="rule" />
+    <div class="foot__grid">
+      <div class="foot__mark">
+        <p class="foot__name">{site.name}</p>
+        <p class="foot__role">{site.role}</p>
+      </div>
+
+      <nav class="foot__nav" aria-label="Footer">
+        {nav.map((i) => <a href={url(i.href)}>{i.label}</a>)}
+      </nav>
+
+      <div class="foot__reach">
+        <a href={site.linkedin} rel="me noopener" target="_blank">LinkedIn</a>
+        <a href={site.instagram} rel="me noopener" target="_blank">Instagram</a>
+        <a href={`mailto:${site.email}`}>Email</a>
+      </div>
+    </div>
+
+    <div class="foot__base">
+      <span>{site.locationShort}</span>
+      <span>© {year} {site.name}</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .foot { padding-block: var(--s-9) var(--s-7); }
+
+  .foot__grid {
+    display: grid;
+    gap: var(--s-8);
+    padding-top: var(--s-8);
+  }
+  @media (min-width: 48rem) {
+    .foot__grid {
+      grid-template-columns: 1.4fr 1fr auto;
+      gap: var(--s-9);
+      align-items: start;
+    }
+  }
+
+  .foot__name { font-family: var(--serif); font-size: 1.5rem; line-height: 1.2; }
+  .foot__role {
+    font-size: var(--t-micro);
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: var(--charcoal-45);
+    margin-top: 0.5em;
+  }
+
+  .foot__nav, .foot__reach {
+    display: grid;
+    gap: 0.85em;
+    font-size: var(--t-small);
+    align-content: start;
+  }
+  .foot__nav a, .foot__reach a { color: var(--charcoal-70); width: fit-content; }
+  .foot__nav a:hover, .foot__reach a:hover { color: var(--charcoal); }
+
+  .foot__base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s-4);
+    margin-top: var(--s-9);
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--rule-soft);
+    font-size: var(--t-micro);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--charcoal-45);
+  }
+</style>

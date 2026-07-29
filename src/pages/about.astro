@@ -1,0 +1,309 @@
+---
+import { url } from '../lib/site';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FinalCta from '../components/FinalCta.astro';
+
+import heroAbout from '../assets/images/hero-about.jpg';
+import workroom from '../assets/images/portrait-workroom.jpg';
+import fitting from '../assets/images/portrait-fitting.jpg';
+import thread from '../assets/images/section-thread.jpg';
+import rail from '../assets/images/section-rail.jpg';
+
+const chapters = [
+  {
+    year: '2012 — 2016',
+    place: 'Islamabad',
+    title: 'An engineering education',
+    body: 'I studied at the National University of Sciences and Technology. It is not the background people expect from someone in menswear, but it left me with a habit I have never lost: when something is not working, find the cause rather than treating the symptom. Most of what I do now is diagnosis.',
+  },
+  {
+    year: '2016 — 2018',
+    place: 'Lahore',
+    title: 'The shop floor',
+    body: 'I began as an assistant style advisor at Rumpf. The first two years were spent mostly watching — how senior colleagues asked questions, how clients described what they wanted versus what they meant, and how often those two things differed. It was the most useful education I have had.',
+  },
+  {
+    year: '2018 — 2023',
+    place: 'Lahore',
+    title: 'Learning the craft properly',
+    body: 'Style advisor, then bespoke specialist. This is where I stopped selling clothing and started understanding it — pattern, balance, canvas, cloth behaviour. I learned to read a body standing in front of me and to translate what I saw into instructions a cutter could act on.',
+  },
+  {
+    year: '2022 — 2023',
+    place: 'Lahore',
+    title: 'Responsibility for a room',
+    body: 'Assistant boutique manager, then boutique manager. Running a floor changed how I thought about consultation. A good conversation is not only the consultant’s work — it depends on the room, the pace, and whether the client feels any pressure at all. I have been protective of that ever since.',
+  },
+  {
+    year: '2024 — Present',
+    place: 'Dubai, DIFC',
+    title: 'Senior style consultant',
+    body: 'I joined Collars & Cuffs in DIFC, advising executives, founders and global expatriates across business, formal and occasion wear. Dubai brought a different set of problems: extreme climate, constant travel, wardrobes assembled across four continents and rarely reviewed as a whole.',
+  },
+  {
+    year: '2025 — Present',
+    place: 'Dubai',
+    title: 'Boutique manager & experience controller',
+    body: 'I now lead the boutique — overseeing operations, standards and team development — while continuing to personally handle consultations for private and VVIP clients. The two halves inform each other. Managing the room is how you protect the quality of the conversation inside it.',
+  },
+];
+---
+
+<Base
+  title="About"
+  description="Umair Arif — nearly a decade in luxury menswear, from a shop floor in Lahore to a boutique in Dubai's DIFC. The journey, the training, and the principles behind the work."
+  overHero
+>
+  <PageHero eyebrow="About" image={heroAbout} alt="A boutique interior, rails of finished garments in warm daylight.">
+    A decade spent learning<br />to listen before measuring.
+  </PageHero>
+
+  <!-- Opening -->
+  <section class="section">
+    <div class="wrap wrap--full">
+      <div class="opening">
+        <p class="opening__lead" data-reveal>
+          I am Umair Arif, a menswear consultant based in Dubai. I lead a
+          boutique in DIFC and advise executives, founders and private clients
+          on how to dress for the lives they actually lead.
+        </p>
+        <div class="opening__body prose" data-reveal style="--reveal-delay:100ms">
+          <p>
+            I have spent nearly ten years in this industry. It began on a shop
+            floor in Lahore in 2016 and has since taken me through bespoke
+            fitting rooms, production floors, and eventually to the management
+            of a boutique in one of the most demanding menswear markets in the
+            world.
+          </p>
+          <p>
+            What has stayed constant across all of it is the part I find most
+            interesting — not the clothing, but the person in front of me. What
+            his week actually asks of him. What he owns and never wears. What
+            he has quietly assumed about himself that is not true.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pull quote -->
+  <section class="section section--tint">
+    <div class="wrap wrap--mid">
+      <blockquote class="pullquote" data-reveal>
+        You do not sell a luxury suit. You sell an understanding of a life.
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- Alternating: the work -->
+  <section class="section section--lg">
+    <div class="wrap wrap--full">
+      <div class="alt">
+        <div class="alt__media" data-reveal="image">
+          <div class="frame frame--4x5">
+            <Image src={workroom} alt="Hands at work over cloth in a quiet workroom." widths={[480, 800, 1200]} sizes="(min-width: 62rem) 44vw, 92vw" loading="lazy" />
+          </div>
+        </div>
+        <div class="alt__text" data-reveal style="--reveal-delay:110ms">
+          <p class="eyebrow">The work</p>
+          <h2 class="h2">Diagnosis before prescription.</h2>
+          <div class="prose">
+            <p>
+              Most wardrobe problems are not wardrobe problems. A jacket that
+              feels restrictive is usually an armhole cut too low. A shirt
+              collar that never sits right is often a shoulder that is two
+              centimetres higher on one side. A suit that wore through in
+              months is rarely a failure of cloth — it is a failure of rotation.
+            </p>
+            <p>
+              So I ask a great many questions before I recommend anything. How
+              many days a week do you wear tailoring. How much do you travel.
+              What do you reach for on a difficult morning, and what has hung
+              untouched for a year.
+            </p>
+            <p>
+              The answers determine everything that follows. Cloth weight,
+              construction, how many of a thing you need, and — often — that
+              you need less than you came in expecting to buy.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alternating reversed: education -->
+  <section class="section section--lg section--tint">
+    <div class="wrap wrap--full">
+      <div class="alt alt--reverse">
+        <div class="alt__media" data-reveal="image">
+          <div class="frame frame--4x5">
+            <Image src={fitting} alt="A pin held against cloth during a fitting." widths={[480, 800, 1200]} sizes="(min-width: 62rem) 44vw, 92vw" loading="lazy" />
+          </div>
+        </div>
+        <div class="alt__text" data-reveal style="--reveal-delay:110ms">
+          <p class="eyebrow">Why I teach</p>
+          <h2 class="h2">The aim is to make myself unnecessary.</h2>
+          <div class="prose">
+            <p>
+              A client who understands why a garment works no longer needs me
+              in the room to make a decision. He can walk into any shop in the
+              world, pick up a jacket, and judge it on its own terms.
+            </p>
+            <p>
+              That is genuinely the goal. It is also, I think, the difference
+              between a consultant and a salesperson. One is measured by what
+              you buy today. The other by what you understand afterwards.
+            </p>
+            <p>
+              It is why I write. The journal on this site is not marketing —
+              it is the same explanation I would give across a table, written
+              down so it does not have to be given only once.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="section section--lg">
+    <div class="wrap wrap--full">
+      <header class="head" data-reveal>
+        <p class="eyebrow">The Journey</p>
+        <h2 class="h2 head__title">Islamabad, Lahore, Dubai.</h2>
+      </header>
+
+      <ol class="chapters">
+        {chapters.map((c, i) => (
+          <li class="chapter" data-reveal style={`--reveal-delay:${Math.min(i, 3) * 70}ms`}>
+            <div class="chapter__aside">
+              <span class="chapter__year">{c.year}</span>
+              <span class="chapter__place">{c.place}</span>
+            </div>
+            <div class="chapter__main">
+              <h3 class="h3 chapter__title">{c.title}</h3>
+              <p class="chapter__body">{c.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Full-bleed image break -->
+  <section class="bleed" data-reveal="image">
+    <div class="frame frame--16x9">
+      <Image src={rail} alt="A rail of finished garments in a quiet boutique." widths={[720, 1200, 1600]} sizes="100vw" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- Second pull quote -->
+  <section class="section section--lg">
+    <div class="wrap wrap--mid">
+      <blockquote class="pullquote" data-reveal>
+        Craftsmanship is not only experience. It is remaining curious enough to
+        discover something new in a detail you thought you understood.
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="section section--tint">
+    <div class="wrap wrap--full">
+      <div class="alt">
+        <div class="alt__media" data-reveal="image">
+          <div class="frame frame--16x9">
+            <Image src={thread} alt="Spooled thread resting on a work surface." widths={[480, 800, 1200]} sizes="(min-width: 62rem) 44vw, 92vw" loading="lazy" />
+          </div>
+        </div>
+        <div class="alt__text" data-reveal style="--reveal-delay:110ms">
+          <p class="eyebrow">Outside the boutique</p>
+          <h2 class="h2">Still learning, mostly.</h2>
+          <div class="prose">
+            <p>
+              I read constantly about construction and mill history, and I am
+              still occasionally surprised by something on a fitting stand —
+              which I take as a good sign rather than a worrying one.
+            </p>
+            <p>
+              I write regularly for other menswear professionals as much as for
+              clients. The conversations that come back are frequently better
+              than the posts that started them.
+            </p>
+          </div>
+          <div class="btn-row" style="margin-top:var(--s-6)">
+            <a class="btn" href={url('/consultation/')}>Book a Consultation</a>
+            <a class="btn btn--ghost" href={url('/journal/')}>Read the Journal</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FinalCta />
+</Base>
+
+<style>
+  /* ── Opening ─────────────────────────────────────────────────────────── */
+  .opening { display: grid; gap: var(--s-7); }
+  @media (min-width: 62rem) {
+    .opening { grid-template-columns: 1fr 1fr; gap: clamp(3rem, 6vw, 6rem); align-items: start; }
+  }
+  .opening__lead {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 1.05rem + 1.9vw, 2.35rem);
+    line-height: 1.32;
+    letter-spacing: -0.01em;
+    max-width: 22ch;
+  }
+
+  /* ── Alternating blocks ──────────────────────────────────────────────── */
+  .alt { display: grid; gap: var(--s-8); align-items: center; }
+  @media (min-width: 62rem) {
+    .alt { grid-template-columns: 0.9fr 1fr; gap: clamp(3rem, 6vw, 7rem); }
+    .alt--reverse .alt__media { order: 2; }
+  }
+  .alt__text { display: grid; gap: var(--s-5); max-width: 40rem; }
+
+  /* ── Chapters ────────────────────────────────────────────────────────── */
+  .chapters { list-style: none; display: grid; }
+
+  .chapter {
+    display: grid;
+    gap: var(--s-3);
+    padding-block: var(--s-7);
+    border-top: 1px solid var(--rule);
+  }
+  .chapter:last-child { border-bottom: 1px solid var(--rule); }
+  @media (min-width: 52rem) {
+    .chapter { grid-template-columns: 14rem 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  }
+
+  .chapter__aside { display: grid; gap: 0.35em; align-content: start; }
+  .chapter__year {
+    font-size: var(--t-micro);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .chapter__place {
+    font-size: var(--t-micro);
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--charcoal-45);
+  }
+
+  .chapter__main { display: grid; gap: var(--s-3); }
+  .chapter__title { font-weight: 400; }
+  .chapter__body { color: var(--charcoal-70); max-width: 62ch; }
+
+  /* ── Full-bleed break ────────────────────────────────────────────────── */
+  .bleed .frame { border-radius: 0; }
+  .bleed :global(img) { width: 100%; }
+
+  .head { max-width: 30ch; margin-bottom: var(--s-8); }
+  .head__title { margin-top: var(--s-4); }
+</style>

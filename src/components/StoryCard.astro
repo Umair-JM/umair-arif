@@ -1,0 +1,90 @@
+---
+import { Image } from 'astro:assets';
+import { formatDate } from '../lib/site';
+
+interface Props {
+  href: string;
+  title: string;
+  standfirst: string;
+  cover: ImageMetadata;
+  coverAlt: string;
+  ratio?: '4x3' | '16x9' | '4x5';
+  kicker?: string;
+  date?: Date;
+  readingTime?: string;
+  cta?: string;
+  delay?: number;
+  sizes?: string;
+}
+
+const {
+  href, title, standfirst, cover, coverAlt,
+  ratio = '4x3', kicker, date, readingTime, cta,
+  delay = 0,
+  sizes = '(min-width: 62rem) 33vw, (min-width: 40rem) 50vw, 92vw',
+} = Astro.props;
+---
+
+<article class="card" data-reveal="image" style={`--reveal-delay:${delay}ms`}>
+  <a href={href} class="card__link">
+    <div class="frame" class:list={[`frame--${ratio}`]}>
+      <Image src={cover} alt={coverAlt} widths={[480, 800, 1200, 1600]} sizes={sizes} loading="lazy" />
+    </div>
+
+    <div class="card__body">
+      <p class="card__meta">
+        {kicker && <span>{kicker}</span>}
+        {date && <span>{formatDate(date)}</span>}
+        {readingTime && <span>{readingTime}</span>}
+      </p>
+
+      <h3 class="card__title h3">{title}</h3>
+      <p class="card__standfirst">{standfirst}</p>
+
+      {cta && <span class="card__cta">{cta}</span>}
+    </div>
+  </a>
+</article>
+
+<style>
+  .card__link { display: grid; gap: var(--s-5); }
+  .card__body { display: grid; gap: var(--s-3); }
+
+  .card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9em;
+    font-size: var(--t-micro);
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--charcoal-45);
+  }
+  .card__meta span + span { position: relative; padding-left: 0.9em; }
+  .card__meta span + span::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 50%;
+    width: 3px; height: 1px;
+    background: var(--charcoal-25);
+  }
+
+  .card__title { transition: color 0.4s var(--ease); }
+  .card__standfirst {
+    color: var(--charcoal-70);
+    font-size: 0.9375rem;
+    line-height: 1.66;
+    max-width: 42ch;
+  }
+
+  .card__cta {
+    display: inline-block;
+    margin-top: var(--s-2);
+    font-size: var(--t-small);
+    letter-spacing: 0.05em;
+    padding-bottom: 0.35em;
+    border-bottom: 1px solid var(--charcoal-25);
+    width: fit-content;
+    transition: border-color 0.45s var(--ease);
+  }
+  .card__link:hover .card__cta { border-bottom-color: var(--charcoal); }
+</style>

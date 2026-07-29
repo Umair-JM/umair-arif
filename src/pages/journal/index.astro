@@ -1,0 +1,297 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { readingTime, formatDate, url } from '../../lib/site';
+
+const posts = (await getCollection('journal')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const [lead, ...rest] = posts;
+const categories = ['All', ...new Set(posts.map((p) => p.data.category))];
+---
+
+<Base
+  title="Journal"
+  description="Notes on craftsmanship, fit, fabric and wardrobe strategy — written by Umair Arif, luxury menswear consultant in Dubai."
+>
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="wrap wrap--full">
+      <p class="eyebrow" data-reveal>The Journal</p>
+      <h1 class="h1 masthead__title" data-reveal style="--reveal-delay:60ms">
+        Notes on craft, fit,<br />and the reasoning behind both.
+      </h1>
+      <p class="masthead__lead" data-reveal style="--reveal-delay:120ms">
+        Written for clients and for other menswear professionals. No selling —
+        just the explanations I would give across a table.
+      </p>
+    </div>
+  </header>
+
+  <!-- Lead article -->
+  <section class="section" style="padding-top:var(--s-8)">
+    <div class="wrap wrap--full">
+      <a href={url(`/journal/${lead.id}/`)} class="lead" data-reveal="image">
+        <div class="lead__media">
+          <div class="frame frame--16x9">
+            <Image
+              src={lead.data.cover}
+              alt={lead.data.coverAlt}
+              widths={[720, 1100, 1400]}
+              sizes="(min-width: 62rem) 58vw, 94vw"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+        <div class="lead__text">
+          <p class="lead__meta">
+            <span>Latest</span>
+            <span>{lead.data.category}</span>
+            <span>{readingTime(lead.body ?? '')}</span>
+          </p>
+          <h2 class="h2 lead__title">{lead.data.title}</h2>
+          <p class="lead__standfirst">{lead.data.standfirst}</p>
+          <p class="lead__date">{formatDate(lead.data.date)}</p>
+          <span class="lead__cta">Read Article</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Controls -->
+  <section class="controls">
+    <div class="wrap wrap--full">
+      <div class="controls__inner" data-reveal>
+        <div class="filters" role="group" aria-label="Filter articles by category">
+          {categories.map((c, i) => (
+            <button
+              type="button"
+              class="filter"
+              data-filter={c}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+            >{c}</button>
+          ))}
+        </div>
+
+        <div class="search">
+          <label class="visually-hidden" for="journal-search">Search articles</label>
+          <input
+            type="search"
+            id="journal-search"
+            class="search__input"
+            placeholder="Search the journal"
+            autocomplete="off"
+            data-search
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Archive -->
+  <section class="section section--lg" style="padding-top:var(--s-8)">
+    <div class="wrap wrap--full">
+      <div class="grid-3" data-list>
+        {rest.map((p, i) => (
+          <div
+            data-item
+            data-category={p.data.category}
+            data-text={`${p.data.title} ${p.data.standfirst} ${p.data.category}`.toLowerCase()}
+          >
+            <StoryCard
+              href={url(`/journal/${p.id}/`)}
+              title={p.data.title}
+              standfirst={p.data.standfirst}
+              cover={p.data.cover}
+              coverAlt={p.data.coverAlt}
+              kicker={p.data.category}
+              date={p.data.date}
+              readingTime={readingTime(p.body ?? '')}
+              cta="Read Article"
+              delay={Math.min(i, 5) * 70}
+            />
+          </div>
+        ))}
+      </div>
+
+      <p class="empty" data-empty hidden>
+        Nothing matches that. <button type="button" class="empty__reset" data-reset>Clear filters</button>
+      </p>
+    </div>
+  </section>
+
+  <FinalCta />
+</Base>
+
+<style>
+  .masthead { padding-top: calc(var(--nav-h) + var(--s-9)); }
+  .masthead__title { margin-top: var(--s-4); font-weight: 300; }
+  .masthead__lead {
+    margin-top: var(--s-5);
+    font-size: var(--t-lead);
+    line-height: 1.62;
+    color: var(--charcoal-70);
+    max-width: 50ch;
+    font-weight: 340;
+  }
+
+  /* ── Lead article ────────────────────────────────────────────────────── */
+  .lead { display: grid; gap: var(--s-7); align-items: center; }
+  @media (min-width: 62rem) {
+    .lead { grid-template-columns: 1.35fr 1fr; gap: clamp(2.5rem, 5vw, 5rem); }
+  }
+  .lead__text { display: grid; gap: var(--s-4); max-width: 38rem; }
+  .lead__meta {
+    display: flex; flex-wrap: wrap; gap: 0.9em;
+    font-size: var(--t-micro);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--charcoal-45);
+  }
+  .lead__meta span:first-child { color: var(--accent); }
+  .lead__meta span + span { position: relative; padding-left: 0.9em; }
+  .lead__meta span + span::before {
+    content: ''; position: absolute; left: 0; top: 50%;
+    width: 3px; height: 1px; background: var(--charcoal-25);
+  }
+  .lead__title { font-weight: 400; }
+  .lead__standfirst { color: var(--charcoal-70); max-width: 46ch; }
+  .lead__date {
+    font-size: var(--t-micro);
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--charcoal-45);
+  }
+  .lead__cta {
+    width: fit-content;
+    margin-top: var(--s-2);
+    font-size: var(--t-small);
+    letter-spacing: 0.05em;
+    padding-bottom: 0.35em;
+    border-bottom: 1px solid var(--charcoal-25);
+    transition: border-color 0.45s var(--ease);
+  }
+  .lead:hover .lead__cta { border-bottom-color: var(--charcoal); }
+
+  /* ── Controls ────────────────────────────────────────────────────────── */
+  .controls { border-block: 1px solid var(--rule); }
+  .controls__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-5);
+    padding-block: var(--s-5);
+  }
+
+  .filters { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .filter {
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 0.55em 1.05em;
+    font-size: var(--t-micro);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--charcoal-45);
+    cursor: pointer;
+    transition: color 0.4s var(--ease), border-color 0.4s var(--ease), background 0.4s var(--ease);
+  }
+  .filter:hover { color: var(--charcoal); }
+  .filter[aria-pressed='true'] {
+    color: var(--charcoal);
+    border-color: var(--rule);
+    background: var(--ivory-deep);
+  }
+
+  .search { flex: 1 1 14rem; max-width: 20rem; margin-left: auto; }
+  .search__input {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    padding: 0.6em 0;
+    font-family: var(--sans);
+    font-size: var(--t-small);
+    color: var(--charcoal);
+    transition: border-color 0.4s var(--ease);
+  }
+  .search__input::placeholder { color: var(--charcoal-45); }
+  .search__input:focus { outline: none; border-bottom-color: var(--charcoal); }
+  .search__input:focus-visible { outline: none; }
+
+  /* ── Grid + empty state ──────────────────────────────────────────────── */
+  .grid-3 { display: grid; gap: var(--s-8) var(--s-6); }
+  @media (min-width: 40rem) { .grid-3 { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 62rem) { .grid-3 { grid-template-columns: repeat(3, 1fr); gap: var(--s-9) clamp(1.5rem, 3vw, 3rem); } }
+
+  [data-item][hidden] { display: none; }
+
+  .empty { color: var(--charcoal-70); padding-block: var(--s-8); }
+  .empty__reset {
+    background: none; border: 0; padding: 0;
+    cursor: pointer;
+    color: var(--charcoal);
+    border-bottom: 1px solid var(--charcoal-25);
+    font-size: inherit;
+  }
+  .empty__reset:hover { border-bottom-color: var(--charcoal); }
+</style>
+
+<script>
+  // Client-side filter + search over the already-rendered cards. No index,
+  // no dependency — the archive is small enough that this stays instant.
+  const init = () => {
+    const list = document.querySelector<HTMLElement>('[data-list]');
+    if (!list) return;
+
+    const items = [...list.querySelectorAll<HTMLElement>('[data-item]')];
+    const filters = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const search = document.querySelector<HTMLInputElement>('[data-search]');
+    const empty = document.querySelector<HTMLElement>('[data-empty]');
+    const reset = document.querySelector<HTMLButtonElement>('[data-reset]');
+
+    let category = 'All';
+
+    const apply = () => {
+      const q = (search?.value ?? '').trim().toLowerCase();
+      let shown = 0;
+
+      for (const item of items) {
+        const matchesCat = category === 'All' || item.dataset.category === category;
+        const matchesText = !q || (item.dataset.text ?? '').includes(q);
+        const visible = matchesCat && matchesText;
+        item.hidden = !visible;
+        if (visible) shown++;
+      }
+
+      if (empty) empty.hidden = shown > 0;
+    };
+
+    filters.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        category = btn.dataset.filter ?? 'All';
+        filters.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        apply();
+      });
+    });
+
+    search?.addEventListener('input', apply);
+
+    reset?.addEventListener('click', () => {
+      category = 'All';
+      if (search) search.value = '';
+      filters.forEach((b, i) => b.setAttribute('aria-pressed', String(i === 0)));
+      apply();
+      search?.focus();
+    });
+  };
+
+  init();
+  document.addEventListener('astro:page-load', init);
+</script>

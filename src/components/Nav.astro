@@ -1,0 +1,255 @@
+---
+import { nav, site, url } from '../lib/site';
+const { pathname } = Astro.url;
+// `true` on pages whose hero is full-bleed imagery — nav starts transparent & light.
+const { overHero = false } = Astro.props;
+// Compare against based paths: pathname already carries the base prefix.
+const isCurrent = (href: string) => {
+  const target = url(href);
+  return href === '/' ? pathname === target : pathname.startsWith(target);
+};
+---
+
+<header class="nav" class:list={[{ 'nav--over-hero': overHero }]} data-nav>
+  <div class="nav__inner wrap wrap--full">
+    <a href={url('/')} class="nav__mark" aria-label={`${site.name} — home`}>
+      <span class="nav__name">{site.name}</span>
+      <span class="nav__role">{site.role}</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      {nav.slice(1).map((item) => (
+        <a href={url(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+      <span class="nav__toggle-label" data-menu-label>Menu</span>
+      <span class="nav__toggle-bars" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden data-menu>
+  <nav class="menu__inner" aria-label="Primary, expanded">
+    <ul class="menu__list">
+      {nav.map((item, i) => (
+        <li style={`--i:${i}`}>
+          <a href={url(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+        </li>
+      ))}
+    </ul>
+    <div class="menu__foot">
+      <a href={site.linkedin} rel="me noopener" target="_blank">LinkedIn</a>
+      <a href={site.instagram} rel="me noopener" target="_blank">Instagram</a>
+      <a href={`mailto:${site.email}`}>Email</a>
+      <span>{site.locationShort}</span>
+    </div>
+  </nav>
+</div>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 100;
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    background: color-mix(in oklab, var(--ivory) 88%, transparent);
+    backdrop-filter: saturate(140%) blur(14px);
+    border-bottom: 1px solid var(--rule-soft);
+    transition: background 0.5s var(--ease), border-color 0.5s var(--ease),
+                color 0.5s var(--ease), transform 0.5s var(--ease);
+  }
+
+  /* Transparent over a full-bleed hero, solid once scrolled past it. */
+  .nav--over-hero:not(.is-stuck) {
+    background: transparent;
+    backdrop-filter: none;
+    border-bottom-color: transparent;
+    color: var(--ivory);
+  }
+  .nav--over-hero:not(.is-stuck) .nav__role { color: color-mix(in oklab, #fff 66%, transparent); }
+  .nav--over-hero:not(.is-stuck) .nav__links a::after { background: color-mix(in oklab, #fff 60%, transparent); }
+
+  /* Hide on scroll-down, reveal on scroll-up — keeps the reading field clear. */
+  .nav.is-hidden { transform: translateY(-100%); }
+
+  .nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-6);
+    width: 100%;
+  }
+
+  .nav__mark { display: grid; gap: 0.15em; line-height: 1.1; }
+  .nav__name {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    letter-spacing: 0.005em;
+  }
+  .nav__role {
+    font-size: 0.625rem;
+    letter-spacing: 0.19em;
+    text-transform: uppercase;
+    color: var(--charcoal-45);
+    transition: color 0.5s var(--ease);
+  }
+
+  .nav__links { display: none; gap: clamp(1.4rem, 2.2vw, 2.6rem); }
+  .nav__links a {
+    position: relative;
+    font-size: 0.8125rem;
+    letter-spacing: 0.055em;
+    padding-block: 0.4em;
+  }
+  .nav__links a::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 100%; height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s var(--ease);
+  }
+  .nav__links a:hover::after,
+  .nav__links a[aria-current='page']::after { transform: scaleX(1); transform-origin: left; }
+  .nav__links a[aria-current='page'] { opacity: 1; }
+
+  .nav__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7em;
+    background: none;
+    border: 0;
+    padding: 0.5em 0;
+    cursor: pointer;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .nav__toggle-bars { display: grid; gap: 5px; width: 20px; }
+  .nav__toggle-bars i {
+    display: block;
+    height: 1px;
+    background: currentColor;
+    transition: transform 0.45s var(--ease), opacity 0.45s var(--ease);
+  }
+  [aria-expanded='true'] .nav__toggle-bars i:first-child { transform: translateY(3px) rotate(6deg); }
+  [aria-expanded='true'] .nav__toggle-bars i:last-child  { transform: translateY(-3px) rotate(-6deg); }
+
+  @media (min-width: 62rem) {
+    .nav__links { display: flex; }
+    .nav__toggle { display: none; }
+  }
+
+  /* --- Expanded menu (mobile / tablet) --- */
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: var(--ivory);
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transition: opacity 0.5s var(--ease);
+  }
+  .menu[hidden] { display: none; }
+  .menu.is-open { opacity: 1; }
+
+  .menu__inner {
+    width: 100%;
+    padding: calc(var(--nav-h) + var(--s-8)) var(--gutter) var(--s-8);
+    display: grid;
+    gap: var(--s-9);
+  }
+
+  .menu__list { list-style: none; display: grid; gap: 0.15em; }
+  .menu__list a {
+    display: block;
+    font-family: var(--serif);
+    font-size: clamp(2rem, 1.2rem + 5vw, 3.25rem);
+    line-height: 1.28;
+    letter-spacing: -0.01em;
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .menu.is-open .menu__list a {
+    animation: menu-in 0.65s var(--ease) forwards;
+    animation-delay: calc(60ms * var(--i) + 90ms);
+  }
+  .menu__list a[aria-current='page'] { color: var(--accent); }
+
+  @keyframes menu-in { to { opacity: 1; transform: none; } }
+
+  .menu__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-5);
+    padding-top: var(--s-6);
+    border-top: 1px solid var(--rule);
+    font-size: var(--t-micro);
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--charcoal-45);
+  }
+  .menu__foot a:hover { color: var(--charcoal); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu__list a { opacity: 1; transform: none; animation: none !important; }
+    .nav.is-hidden { transform: none; }
+  }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const label = document.querySelector<HTMLElement>('[data-menu-label]');
+
+  // Solid nav once past the hero; hide while scrolling down, reveal on scroll up.
+  let last = window.scrollY;
+  const onScroll = () => {
+    const y = window.scrollY;
+    nav?.classList.toggle('is-stuck', y > 12);
+    const past = y > window.innerHeight * 0.75;
+    nav?.classList.toggle('is-hidden', past && y > last && !menu?.classList.contains('is-open'));
+    last = y;
+  };
+  onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+
+  const setOpen = (open: boolean) => {
+    if (!menu || !toggle) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    if (label) label.textContent = open ? 'Close' : 'Menu';
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      menu.hidden = false;
+      requestAnimationFrame(() => menu.classList.add('is-open'));
+    } else {
+      menu.classList.remove('is-open');
+      setTimeout(() => { if (!menu.classList.contains('is-open')) menu.hidden = true; }, 500);
+    }
+  };
+
+  toggle?.addEventListener('click', () =>
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  // Desktop breakpoint reclaims the inline nav — drop the overlay so focus isn't trapped.
+  matchMedia('(min-width: 62rem)').addEventListener('change', (e) => {
+    if (e.matches) setOpen(false);
+  });
+</script>

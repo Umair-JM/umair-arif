@@ -1,0 +1,255 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/site';
+
+import portrait from '../assets/images/portrait-connect.jpg';
+
+// Leave empty to compose the enquiry in the visitor's own mail client (works
+// with no backend). Set to a form endpoint (Formspree, Basin, etc.) to POST.
+const formEndpoint = '';
+---
+
+<Base
+  title="Connect"
+  description="Get in touch with Umair Arif — luxury menswear consultant, Dubai. Enquiries, consultations and conversations."
+>
+  <section class="connect">
+    <div class="wrap wrap--full">
+      <div class="connect__grid">
+        <!-- Portrait -->
+        <div class="connect__media" data-reveal="image">
+          <div class="frame frame--4x5">
+            <Image
+              src={portrait}
+              alt="Umair Arif photographed in tailored clothing, in natural light."
+              widths={[480, 800, 1200]}
+              sizes="(min-width: 62rem) 40vw, 92vw"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+
+          <dl class="details">
+            <div>
+              <dt>Email</dt>
+              <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+            </div>
+            <div>
+              <dt>LinkedIn</dt>
+              <dd><a href={site.linkedin} target="_blank" rel="me noopener">Umair Arif</a></dd>
+            </div>
+            <div>
+              <dt>Instagram</dt>
+              <dd><a href={site.instagram} target="_blank" rel="me noopener">@umairarif</a></dd>
+            </div>
+            <div>
+              <dt>Based in</dt>
+              <dd>{site.locationShort}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Form -->
+        <div class="connect__text">
+          <div data-reveal>
+            <p class="eyebrow">Connect</p>
+            <h1 class="h1 connect__title">Let's begin<br />with a conversation.</h1>
+            <p class="connect__lead">
+              Tell me a little about your situation and what you are hoping to
+              resolve. I reply to everything personally, usually within two
+              working days.
+            </p>
+          </div>
+
+          <form
+            class="form"
+            data-reveal
+            style="--reveal-delay:100ms"
+            method="POST"
+            action={formEndpoint || undefined}
+            data-mailto={formEndpoint ? undefined : site.email}
+            novalidate
+          >
+            <div class="field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required autocomplete="name" />
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required autocomplete="email" />
+            </div>
+
+            <div class="field">
+              <label for="subject">What is this regarding?</label>
+              <select id="subject" name="subject">
+                <option>A consultation</option>
+                <option>Wardrobe strategy</option>
+                <option>A specific commission</option>
+                <option>Speaking or collaboration</option>
+                <option>Something else</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="6" required></textarea>
+            </div>
+
+            <!-- Simple bot trap; real visitors never see or fill this. -->
+            <div class="visually-hidden" aria-hidden="true">
+              <label for="company">Company</label>
+              <input type="text" id="company" name="company" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="form__foot">
+              <button type="submit" class="btn">Send Enquiry</button>
+              <p class="form__note" data-note role="status"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .connect { padding-top: calc(var(--nav-h) + var(--s-9)); padding-bottom: var(--section-y); }
+
+  .connect__grid { display: grid; gap: var(--s-9); }
+  @media (min-width: 62rem) {
+    .connect__grid { grid-template-columns: 0.82fr 1fr; gap: clamp(3rem, 6vw, 7rem); align-items: start; }
+  }
+
+  .connect__text { display: grid; gap: var(--s-8); max-width: 40rem; }
+  .connect__title { margin-top: var(--s-4); font-weight: 300; }
+  .connect__lead {
+    margin-top: var(--s-5);
+    font-size: var(--t-lead);
+    line-height: 1.62;
+    color: var(--charcoal-70);
+    max-width: 44ch;
+    font-weight: 340;
+  }
+
+  /* ── Details list ────────────────────────────────────────────────────── */
+  .details { margin-top: var(--s-7); display: grid; border-top: 1px solid var(--rule); }
+  .details > div {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: var(--s-4);
+    padding-block: var(--s-4);
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .details dt {
+    font-size: var(--t-micro);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--charcoal-45);
+  }
+  .details dd { margin: 0; font-size: var(--t-small); color: var(--charcoal); }
+  .details a { border-bottom: 1px solid var(--charcoal-25); padding-bottom: 1px; }
+  .details a:hover { border-bottom-color: var(--charcoal); }
+
+  /* ── Form ────────────────────────────────────────────────────────────── */
+  .form { display: grid; gap: var(--s-6); }
+
+  .field { display: grid; gap: var(--s-2); }
+  .field label {
+    font-size: var(--t-micro);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--charcoal-45);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    padding: 0.75em 0;
+    font-family: var(--sans);
+    font-size: var(--t-body);
+    color: var(--charcoal);
+    border-radius: 0;
+    transition: border-color 0.4s var(--ease);
+  }
+  .field textarea { resize: vertical; line-height: 1.7; min-height: 8rem; }
+  .field select { appearance: none; cursor: pointer; }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus { outline: none; border-bottom-color: var(--charcoal); }
+  .field input:focus-visible,
+  .field select:focus-visible,
+  .field textarea:focus-visible { outline: none; }
+
+  .field [aria-invalid='true'] { border-bottom-color: #9a3b2f; }
+
+  .form__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-5);
+    margin-top: var(--s-2);
+  }
+  .form__note { font-size: var(--t-small); color: var(--charcoal-70); }
+  .form__note[data-state='error'] { color: #9a3b2f; }
+</style>
+
+<script>
+  const init = () => {
+    const form = document.querySelector<HTMLFormElement>('.form');
+    const note = document.querySelector<HTMLElement>('[data-note]');
+    if (!form) return;
+
+    const setNote = (msg: string, state?: 'error') => {
+      if (!note) return;
+      note.textContent = msg;
+      if (state) note.dataset.state = state;
+      else delete note.dataset.state;
+    };
+
+    form.addEventListener('submit', (e) => {
+      // Honeypot filled → silently drop.
+      if ((form.elements.namedItem('company') as HTMLInputElement)?.value) {
+        e.preventDefault();
+        return;
+      }
+
+      const required = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')];
+      const missing = required.filter((f) => !f.value.trim() || !f.checkValidity());
+
+      required.forEach((f) => f.removeAttribute('aria-invalid'));
+
+      if (missing.length) {
+        e.preventDefault();
+        missing.forEach((f) => f.setAttribute('aria-invalid', 'true'));
+        missing[0].focus();
+        setNote('Please complete the highlighted fields.', 'error');
+        return;
+      }
+
+      // No form endpoint configured — compose the enquiry in the visitor's
+      // own mail client so the page works with no backend at all.
+      const mailto = form.dataset.mailto;
+      if (mailto) {
+        e.preventDefault();
+        const get = (n: string) =>
+          (form.elements.namedItem(n) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement)?.value ?? '';
+
+        const subject = `Enquiry — ${get('subject')}`;
+        const body = `${get('message')}\n\n—\n${get('name')}\n${get('email')}`;
+        location.href = `mailto:${mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        setNote('Opening your mail application…');
+      }
+    });
+  };
+
+  init();
+  document.addEventListener('astro:page-load', init);
+</script>

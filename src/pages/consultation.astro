@@ -1,0 +1,398 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FinalCta from '../components/FinalCta.astro';
+
+import heroConsult from '../assets/images/hero-consultation.jpg';
+import consultPortrait from '../assets/images/portrait-consult.jpg';
+import cloth from '../assets/images/section-cloth.jpg';
+
+const stages = [
+  {
+    n: '01',
+    title: 'Discover',
+    duration: '60 – 90 minutes',
+    body: 'A conversation, not a fitting. We talk about your role, your calendar, how much you travel, the climates you move between, and what you currently reach for on a difficult morning. Nothing is measured and nothing is recommended.',
+    expect: ['No measurements taken', 'No garments proposed', 'Notes on how you actually dress'],
+  },
+  {
+    n: '02',
+    title: 'Analyse',
+    duration: '60 minutes',
+    body: 'Frame, posture and proportion assessed properly — shoulder line, balance, rise, drape and colouring. Where possible we review your existing wardrobe together, which is usually more revealing than any measurement.',
+    expect: ['Full proportional assessment', 'Honest wardrobe audit', 'What is working, and why'],
+  },
+  {
+    n: '03',
+    title: 'Recommend',
+    duration: 'Delivered in writing',
+    body: 'A clear plan: what to commission, what to alter, what to retire, and the order to do it in. Sequenced over months rather than bought at once, because a wardrobe built gradually is a wardrobe you keep.',
+    expect: ['A written wardrobe plan', 'Priority order and timing', 'Cloth and construction reasoning'],
+  },
+  {
+    n: '04',
+    title: 'Refine',
+    duration: 'Across fittings',
+    body: 'The adjustments that separate a garment which fits from one that is genuinely yours. This is the stage most often rushed elsewhere, and the one I am least willing to rush.',
+    expect: ['Multiple fittings as required', 'Corrections carried into your pattern', 'Nothing signed off early'],
+  },
+  {
+    n: '05',
+    title: 'Evolve',
+    duration: 'Ongoing',
+    body: 'A wardrobe is not a project with a completion date. Roles change, bodies change, and priorities change with them. We revisit periodically — often only to confirm that nothing needs doing.',
+    expect: ['Periodic reviews', 'Seasonal adjustments', 'No obligation to commission'],
+  },
+];
+
+const suitedTo = [
+  {
+    title: 'Executives and senior leaders',
+    body: 'Men who are read before they speak, and whose clothing needs to carry authority without ever becoming the subject of the meeting.',
+  },
+  {
+    title: 'Founders and professionals in transition',
+    body: 'A new role, a new market, or a step up in visibility — situations where the old wardrobe no longer matches the new position.',
+  },
+  {
+    title: 'Frequent travellers',
+    body: 'Wardrobes assembled across several continents and rarely reviewed as a whole. Climate, rotation and packing become the governing constraints.',
+  },
+  {
+    title: 'Anyone who wants to understand it',
+    body: 'Clients who would rather learn the reasoning than be told what to buy. This is, quietly, most of my favourite work.',
+  },
+];
+
+const notSuitedTo = [
+  'Anyone looking for a single garment for a single event, with no wider interest in the wardrobe around it.',
+  'Anyone who wants trend-led styling. My work is deliberately conservative in the technical sense — proportion, cloth and fit over novelty.',
+  'Anyone who would prefer to be told what to wear rather than shown why it works.',
+];
+
+const faqs = [
+  {
+    q: 'Do I need to commission anything?',
+    a: 'No. A consultation frequently concludes with alterations to what you already own and a recommendation to buy nothing for several months. That is a legitimate outcome and a common one.',
+  },
+  {
+    q: 'How long does the full process take?',
+    a: 'Discovery and analysis typically happen across one or two appointments in the same fortnight. A written plan follows within a week. Beyond that, the pace is yours — most clients work through a plan over six to eighteen months.',
+  },
+  {
+    q: 'What should I bring to the first appointment?',
+    a: 'Nothing, though it helps if you wear something you consider representative of how you normally dress. If you would like a wardrobe audit, photographs of what hangs in it are more useful than bringing garments in.',
+  },
+  {
+    q: 'Do you only work with bespoke?',
+    a: 'No. Bespoke is one tool. A great deal of good work is done through made-to-measure, careful ready-to-wear selection, and alterations to garments already owned. The right answer depends on your budget, your build and how often the garment will be worn.',
+  },
+  {
+    q: 'Is this only for men who wear suits daily?',
+    a: 'Not at all. Wardrobe strategy applies equally to a man who wears tailoring twice a month and needs those occasions to be right. Frequency changes the recommendations, not the reasoning.',
+  },
+  {
+    q: 'Do you work with clients outside Dubai?',
+    a: 'Initial consultations can be held remotely, and wardrobe planning translates well to video. Fittings require presence — for those, clients typically coordinate with travel through Dubai.',
+  },
+  {
+    q: 'How much does it cost?',
+    a: 'Consultation fees depend on scope and are agreed in advance, before any appointment is scheduled. There is never a charge for an initial conversation to establish whether I am the right person to help.',
+  },
+  {
+    q: 'What if I already have a tailor I like?',
+    a: 'Then keep them. Advisory work sits comfortably alongside an existing tailoring relationship — I can help you brief them more precisely, which usually improves what you get back.',
+  },
+];
+---
+
+<Base
+  title="Consultation"
+  description="What to expect from a menswear consultation with Umair Arif in Dubai — the five-stage process, who it is designed for, and answers to the questions clients ask most."
+  overHero
+>
+  <PageHero eyebrow="Consultation" image={heroConsult} alt="A jacket button being fastened during a fitting, in natural light.">
+    A conversation first.<br />Everything else follows.
+  </PageHero>
+
+  <!-- Opening -->
+  <section class="section">
+    <div class="wrap wrap--full">
+      <div class="opening">
+        <p class="opening__lead" data-reveal>
+          There is no pressure to commission anything, at any stage.
+        </p>
+        <div class="opening__body prose" data-reveal style="--reveal-delay:100ms">
+          <p>
+            A consultation exists to establish what you actually need — which is
+            frequently less than expected, and almost always different from what
+            was assumed at the outset.
+          </p>
+          <p>
+            Some clients leave with a plan spanning eighteen months. Others leave
+            with three alterations to garments they already own and instructions
+            to buy nothing until spring. Both are good outcomes. The only poor
+            outcome is a purchase made before the reasoning was clear.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stages -->
+  <section class="section section--lg section--tint">
+    <div class="wrap wrap--full">
+      <header class="head" data-reveal>
+        <p class="eyebrow">The Process</p>
+        <h2 class="h2 head__title">Five stages, and what happens in each.</h2>
+      </header>
+
+      <div class="stages">
+        {stages.map((s, i) => (
+          <article class="stage" data-reveal style={`--reveal-delay:${Math.min(i, 3) * 70}ms`}>
+            <div class="stage__head">
+              <span class="stage__n">{s.n}</span>
+              <div>
+                <h3 class="h3 stage__title">{s.title}</h3>
+                <span class="stage__duration">{s.duration}</span>
+              </div>
+            </div>
+            <div class="stage__body">
+              <p class="stage__text">{s.body}</p>
+              <ul class="stage__expect">
+                {s.expect.map((e) => <li>{e}</li>)}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Ideal client -->
+  <section class="section section--lg">
+    <div class="wrap wrap--full">
+      <div class="alt">
+        <div class="alt__media" data-reveal="image">
+          <div class="frame frame--4x5">
+            <Image src={consultPortrait} alt="A garment being adjusted on a client during a consultation." widths={[480, 800, 1200]} sizes="(min-width: 62rem) 42vw, 92vw" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="alt__text" data-reveal style="--reveal-delay:110ms">
+          <p class="eyebrow">Who This Is For</p>
+          <h2 class="h2">Consultations are designed for a particular kind of client.</h2>
+          <ul class="profile">
+            {suitedTo.map((p) => (
+              <li class="profile__item">
+                <h3 class="h4 profile__title">{p.title}</h3>
+                <p class="profile__body">{p.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Honest exclusion -->
+  <section class="section section--tint">
+    <div class="wrap wrap--mid">
+      <div class="not" data-reveal>
+        <p class="eyebrow">And Who It Is Not For</p>
+        <h2 class="h3 not__title">It is worth being direct about this.</h2>
+        <ul class="not__list">
+          {notSuitedTo.map((n) => <li>{n}</li>)}
+        </ul>
+        <p class="not__foot">
+          If any of the above describes what you are after, I would rather say so
+          now than take an appointment that will not serve you.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Image break -->
+  <section class="bleed" data-reveal="image">
+    <div class="frame frame--16x9">
+      <Image src={cloth} alt="A close study of finely woven cloth." widths={[720, 1200, 1600]} sizes="100vw" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--lg">
+    <div class="wrap wrap--full">
+      <header class="head" data-reveal>
+        <p class="eyebrow">Questions</p>
+        <h2 class="h2 head__title">The things clients most often ask.</h2>
+      </header>
+
+      <div class="faq" data-reveal>
+        {faqs.map((f) => (
+          <details class="faq__item" name="faq">
+            <summary class="faq__q">
+              <span>{f.q}</span>
+              <span class="faq__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq__a"><p>{f.a}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FinalCta eyebrow="When you are ready" />
+</Base>
+
+<style>
+  .opening { display: grid; gap: var(--s-7); }
+  @media (min-width: 62rem) {
+    .opening { grid-template-columns: 1fr 1fr; gap: clamp(3rem, 6vw, 6rem); align-items: start; }
+  }
+  .opening__lead {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 1.05rem + 1.9vw, 2.35rem);
+    line-height: 1.32;
+    letter-spacing: -0.01em;
+    max-width: 20ch;
+  }
+
+  .head { max-width: 30ch; margin-bottom: var(--s-9); }
+  .head__title { margin-top: var(--s-4); }
+
+  /* ── Stages ──────────────────────────────────────────────────────────── */
+  .stages { display: grid; }
+
+  .stage {
+    display: grid;
+    gap: var(--s-5);
+    padding-block: var(--s-8);
+    border-top: 1px solid var(--rule);
+  }
+  .stage:last-child { border-bottom: 1px solid var(--rule); }
+  @media (min-width: 52rem) {
+    .stage { grid-template-columns: 16rem 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  }
+
+  .stage__head { display: flex; gap: var(--s-4); align-items: baseline; }
+  .stage__n {
+    font-size: var(--t-micro);
+    letter-spacing: 0.18em;
+    color: var(--accent);
+  }
+  .stage__title { font-weight: 400; }
+  .stage__duration {
+    display: block;
+    margin-top: 0.5em;
+    font-size: var(--t-micro);
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--charcoal-45);
+  }
+
+  .stage__body { display: grid; gap: var(--s-5); }
+  .stage__text { color: var(--charcoal-70); max-width: 62ch; }
+
+  .stage__expect {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-3);
+  }
+  .stage__expect li {
+    font-size: var(--t-micro);
+    letter-spacing: 0.06em;
+    color: var(--charcoal-70);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 0.55em 1.1em;
+    background: var(--ivory);
+  }
+
+  /* ── Alternating + profile ───────────────────────────────────────────── */
+  .alt { display: grid; gap: var(--s-8); align-items: center; }
+  @media (min-width: 62rem) {
+    .alt { grid-template-columns: 0.85fr 1fr; gap: clamp(3rem, 6vw, 7rem); }
+  }
+  .alt__text { display: grid; gap: var(--s-5); max-width: 42rem; }
+
+  .profile { list-style: none; display: grid; gap: var(--s-5); margin-top: var(--s-2); }
+  .profile__item { padding-top: var(--s-5); border-top: 1px solid var(--rule); }
+  .profile__title { font-weight: 400; margin-bottom: var(--s-2); }
+  .profile__body { color: var(--charcoal-70); font-size: 0.9375rem; line-height: 1.7; max-width: 52ch; }
+
+  /* ── Not for ─────────────────────────────────────────────────────────── */
+  .not { display: grid; gap: var(--s-4); }
+  .not__title { margin-top: var(--s-2); font-weight: 400; }
+  .not__list { list-style: none; display: grid; gap: var(--s-4); margin-top: var(--s-3); }
+  .not__list li {
+    color: var(--charcoal-70);
+    padding-left: var(--s-5);
+    position: relative;
+    max-width: 62ch;
+  }
+  .not__list li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0.85em;
+    width: 12px; height: 1px;
+    background: var(--charcoal-25);
+  }
+  .not__foot { margin-top: var(--s-4); color: var(--charcoal-70); max-width: 56ch; font-style: italic; }
+
+  .bleed .frame { border-radius: 0; }
+
+  /* ── FAQ (native details — zero JS, fully keyboard accessible) ───────── */
+  .faq { border-top: 1px solid var(--rule); }
+  .faq__item { border-bottom: 1px solid var(--rule); }
+
+  .faq__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-5);
+    padding-block: var(--s-6);
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--serif);
+    font-size: var(--t-h4);
+    line-height: 1.35;
+    transition: color 0.4s var(--ease);
+  }
+  .faq__q::-webkit-details-marker { display: none; }
+  .faq__q:hover { color: var(--accent); }
+  .faq__item:focus-within .faq__q { outline: none; }
+  .faq__q:focus-visible { outline: 1.5px solid var(--charcoal); outline-offset: 3px; }
+
+  .faq__icon {
+    position: relative;
+    flex: 0 0 auto;
+    width: 13px; height: 13px;
+  }
+  .faq__icon::before, .faq__icon::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto 0;
+    height: 1px;
+    background: var(--charcoal-45);
+    transition: transform 0.45s var(--ease), opacity 0.45s var(--ease);
+  }
+  .faq__icon::after { transform: rotate(90deg); }
+  [open] .faq__icon::after { transform: rotate(0deg); opacity: 0; }
+
+  .faq__a { padding-bottom: var(--s-7); max-width: 62ch; }
+  .faq__a p { color: var(--charcoal-70); }
+
+  /* Details content settles in rather than snapping open. */
+  @supports (interpolate-size: allow-keywords) {
+    .faq__item { interpolate-size: allow-keywords; }
+    .faq__item::details-content {
+      block-size: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: content-visibility 0.45s allow-discrete, opacity 0.45s var(--ease), block-size 0.45s var(--ease);
+    }
+    .faq__item[open]::details-content { block-size: auto; opacity: 1; }
+  }
+</style>

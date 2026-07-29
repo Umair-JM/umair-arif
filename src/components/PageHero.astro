@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  eyebrow: string;
+  image: ImageMetadata;
+  alt: string;
+  /** Shorter heroes for archive pages, taller for narrative ones. */
+  height?: 'tall' | 'short';
+}
+
+const { eyebrow, image, alt, height = 'tall' } = Astro.props;
+---
+
+<section class="page-hero" class:list={[`page-hero--${height}`]}>
+  <div class="page-hero__media">
+    <Image
+      src={image}
+      alt={alt}
+      widths={[720, 1200, 1800, 2400]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      quality={82}
+    />
+    <div class="page-hero__scrim"></div>
+  </div>
+
+  <div class="page-hero__content wrap wrap--full">
+    <p class="eyebrow page-hero__eyebrow">{eyebrow}</p>
+    <h1 class="h1 page-hero__title"><slot /></h1>
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding-block: var(--s-11) var(--s-9);
+    color: var(--ivory);
+    isolation: isolate;
+  }
+  .page-hero--tall  { min-height: min(74svh, 44rem); }
+  .page-hero--short { min-height: min(66svh, 38rem); }
+
+  /* Positive stacking only — a negative z-index layer composites unreliably
+     against an isolated parent. */
+  .page-hero__media { position: absolute; inset: 0; overflow: hidden; }
+  .page-hero__media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .page-hero__content { position: relative; z-index: 1; }
+
+  /* Crossed scrims, kept moderate: enough to hold white type over a pale
+     photograph, light enough that a dark one keeps its detail. */
+  .page-hero__scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to right, rgba(14, 13, 12, 0.6) 0%, rgba(14, 13, 12, 0.42) 32%, rgba(14, 13, 12, 0.12) 68%, rgba(14, 13, 12, 0.18) 100%),
+      linear-gradient(to top, rgba(14, 13, 12, 0.46) 0%, rgba(14, 13, 12, 0.1) 46%, rgba(14, 13, 12, 0.06) 100%);
+  }
+  @media (max-width: 48rem) {
+    .page-hero__scrim {
+      background: linear-gradient(to top, rgba(14, 13, 12, 0.7) 0%, rgba(14, 13, 12, 0.44) 52%, rgba(14, 13, 12, 0.3) 100%);
+    }
+  }
+
+  .page-hero__eyebrow { color: color-mix(in oklab, #fff 74%, transparent); }
+  .page-hero__title {
+    margin-top: var(--s-4);
+    color: #fff;
+    font-weight: 300;
+    max-width: 20ch;
+  }
+</style>

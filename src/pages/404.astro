@@ -1,0 +1,33 @@
+---
+import { url } from '../lib/site';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page Not Found" description="The page you were looking for could not be found.">
+  <section class="nf">
+    <div class="wrap wrap--mid">
+      <p class="eyebrow">404</p>
+      <h1 class="h1 nf__title">This page has been retired.</h1>
+      <p class="nf__body">
+        Not everything deserves to stay in the wardrobe. Try the journal or the
+        case studies instead.
+      </p>
+      <div class="btn-row nf__actions">
+        <a class="btn" href={url('/')}>Return Home</a>
+        <a class="btn btn--ghost" href={url('/journal/')}>Read the Journal</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    min-height: 72svh;
+    display: grid;
+    align-content: center;
+    padding-block: calc(var(--nav-h) + var(--s-10)) var(--s-10);
+  }
+  .nf__title { margin-top: var(--s-4); font-weight: 300; max-width: 16ch; }
+  .nf__body { margin-top: var(--s-5); color: var(--charcoal-70); max-width: 44ch; font-size: var(--t-lead); }
+  .nf__actions { margin-top: var(--s-8); }
+</style>

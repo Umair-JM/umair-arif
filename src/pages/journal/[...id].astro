@@ -1,0 +1,227 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { readingTime, formatDate, site, url } from '../../lib/site';
+
+export const getStaticPaths = (async () => {
+  const posts = await getCollection('journal');
+  return posts.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+
+const all = (await getCollection('journal')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+// Same category first, then most recent — always fill to three.
+const related = [
+  ...all.filter((p) => p.id !== entry.id && p.data.category === d.category),
+  ...all.filter((p) => p.id !== entry.id && p.data.category !== d.category),
+].slice(0, 3);
+---
+
+<Base title={d.title} description={d.standfirst}>
+  <!-- Reading progress -->
+  <div class="progress" aria-hidden="true"><span data-progress></span></div>
+
+  <article>
+    <header class="masthead">
+      <div class="wrap wrap--full">
+        <a href={url('/journal/')} class="back" data-reveal>← Journal</a>
+
+        <div class="masthead__inner">
+          <p class="masthead__meta" data-reveal>
+            <span>{d.category}</span>
+            <span>{formatDate(d.date)}</span>
+            <span>{readingTime(entry.body ?? '')}</span>
+          </p>
+          <h1 class="h1 masthead__title" data-reveal style="--reveal-delay:60ms">{d.title}</h1>
+          <p class="masthead__standfirst" data-reveal style="--reveal-delay:120ms">{d.standfirst}</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="cover wrap wrap--full" data-reveal="image">
+      <div class="frame frame--4x3">
+        <Image
+          src={d.cover}
+          alt={d.coverAlt}
+          widths={[720, 1000, 1200]}
+          sizes="(min-width: 72rem) 64rem, 94vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+
+    <div class="section body-wrap">
+      <div class="wrap wrap--full">
+        <div class="body prose" data-reveal>
+          <Content />
+        </div>
+
+        <footer class="byline" data-reveal>
+          <hr class="rule" />
+          <div class="byline__inner">
+            <div>
+              <p class="byline__name">{site.name}</p>
+              <p class="byline__role">{site.role} &nbsp;·&nbsp; {site.locationShort}</p>
+            </div>
+            <a class="btn btn--ghost" href={url('/consultation/')}>Book a Consultation</a>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </article>
+
+  <section class="section section--lg section--tint">
+    <div class="wrap wrap--full">
+      <header class="head" data-reveal>
+        <p class="eyebrow">Related Reading</p>
+      </header>
+      <div class="grid-3">
+        {related.map((p, i) => (
+          <StoryCard
+            href={url(`/journal/${p.id}/`)}
+            title={p.data.title}
+            standfirst={p.data.standfirst}
+            cover={p.data.cover}
+            coverAlt={p.data.coverAlt}
+            kicker={p.data.category}
+            readingTime={readingTime(p.body ?? '')}
+            cta="Read Article"
+            delay={i * 90}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FinalCta />
+</Base>
+
+<style>
+  .progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 1px;
+    z-index: 101;
+    background: transparent;
+    pointer-events: none;
+  }
+  .progress span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    will-change: transform;
+  }
+
+  .masthead { padding-top: calc(var(--nav-h) + var(--s-9)); padding-bottom: var(--s-8); }
+
+  .back {
+    display: inline-block;
+    font-size: var(--t-micro);
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--charcoal-45);
+    margin-bottom: var(--s-8);
+  }
+  .back:hover { color: var(--charcoal); }
+
+  .masthead__inner { max-width: 48rem; }
+  .masthead__meta {
+    display: flex; flex-wrap: wrap; gap: 0.9em;
+    font-size: var(--t-micro);
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--charcoal-45);
+  }
+  .masthead__meta span:first-child { color: var(--accent); }
+  .masthead__meta span + span { position: relative; padding-left: 0.9em; }
+  .masthead__meta span + span::before {
+    content: ''; position: absolute; left: 0; top: 50%;
+    width: 3px; height: 1px; background: var(--charcoal-25);
+  }
+  .masthead__title { margin-top: var(--s-5); font-weight: 300; }
+  .masthead__standfirst {
+    margin-top: var(--s-5);
+    font-size: var(--t-lead);
+    line-height: 1.6;
+    color: var(--charcoal-70);
+    max-width: 48ch;
+    font-weight: 340;
+  }
+
+  .cover { max-width: calc(64rem + var(--gutter) * 2); }
+
+  .body-wrap { padding-top: var(--s-9); }
+  .body { max-width: var(--measure); }
+  @media (min-width: 62rem) { .body { margin-left: max(0px, calc((100% - var(--measure)) * 0.18)); } }
+
+  .byline { max-width: var(--measure); margin-top: var(--s-10); }
+  @media (min-width: 62rem) { .byline { margin-left: max(0px, calc((100% - var(--measure)) * 0.18)); } }
+  .byline__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-5);
+    padding-top: var(--s-6);
+  }
+  .byline__name { font-family: var(--serif); font-size: 1.3rem; }
+  .byline__role {
+    margin-top: 0.35em;
+    font-size: var(--t-micro);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--charcoal-45);
+  }
+
+  .head { margin-bottom: var(--s-7); }
+  .grid-3 { display: grid; gap: var(--s-8) var(--s-6); }
+  @media (min-width: 40rem) { .grid-3 { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 62rem) { .grid-3 { grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 3rem); } }
+</style>
+
+<script>
+  // Reading progress across the article body only — not the whole document,
+  // so the bar completes when the reading does, not at the page footer.
+  const init = () => {
+    const bar = document.querySelector<HTMLElement>('[data-progress]');
+    const article = document.querySelector('article');
+    if (!bar || !article) return;
+
+    let ticking = false;
+
+    const update = () => {
+      const rect = article.getBoundingClientRect();
+      const total = rect.height - window.innerHeight;
+      const done = total <= 0 ? 1 : Math.min(1, Math.max(0, -rect.top / total));
+      bar.style.transform = `scaleX(${done})`;
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+
+    update();
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll, { passive: true });
+  };
+
+  init();
+  document.addEventListener('astro:page-load', init);
+</script>

@@ -1,0 +1,668 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import StoryCard from '../components/StoryCard.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { readingTime, url } from '../lib/site';
+
+import hero from '../assets/images/hero-atelier.jpg';
+import portrait from '../assets/images/portrait-primary.jpg';
+
+const cases = (await getCollection('caseStudies'))
+  .filter((c) => c.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const caseTimes = new Map(
+  await Promise.all(
+    cases.map(async (c) => [c.id, readingTime(c.body ?? '')] as const),
+  ),
+);
+
+const posts = (await getCollection('journal'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const postTimes = new Map(
+  await Promise.all(
+    posts.map(async (p) => [p.id, readingTime(p.body ?? '')] as const),
+  ),
+);
+
+const credibility = [
+  'Nearly a Decade of Experience',
+  'Luxury Menswear',
+  'Dubai',
+  'Executive Clients',
+  'Educational First',
+  'Timeless Principles',
+];
+
+const help = [
+  {
+    n: '01',
+    title: 'Personal Image &\nExecutive Dressing',
+    summary: 'Presence built deliberately, for rooms where you are read before you speak.',
+    detail:
+      'We establish what your position, industry and daily calendar actually require — then build a way of dressing that carries it without effort or announcement.',
+  },
+  {
+    n: '02',
+    title: 'Wardrobe Strategy &\nMakeover',
+    summary: 'Fewer garments, chosen properly, working harder across more of your week.',
+    detail:
+      'A full audit of what you own: what earns its place, what quietly never gets worn, and what is missing. The result is a rotation sized to how often you actually dress.',
+  },
+  {
+    n: '03',
+    title: 'Fit, Colour &\nBody Analysis',
+    summary: 'Proportion read from your frame, not from a size on a label.',
+    detail:
+      'Shoulder line, balance, rise and drape — assessed on your body and translated into specifications a tailor can work from. Colour chosen to sit with you rather than against you.',
+  },
+  {
+    n: '04',
+    title: 'Craftsmanship &\nFabric Education',
+    summary: 'Knowing what you are looking at, and what it will do over ten years.',
+    detail:
+      'Cloth weight, weave, twist and finish. Construction, canvas and handwork. The knowledge that lets you judge a garment yourself, long after our conversation ends.',
+  },
+];
+
+const principles = [
+  {
+    id: 'wearer',
+    title: 'Wearer Before Garment',
+    body: 'A garment is a solution to a person, not the other way round. Before any cloth is discussed I want to know how you live, how you work, how you move through a week and what you have quietly stopped wearing. Everything after that is a consequence of the answer.',
+  },
+  {
+    id: 'timeless',
+    title: 'Timeless Over Trend-Driven',
+    body: 'Trends are inexpensive to follow and expensive to own. A wardrobe built on proportion, cloth and fit still reads correctly in a decade, because none of those things go out of date. I would rather you buy less often and better.',
+  },
+  {
+    id: 'proportion',
+    title: 'Proportion & Balance',
+    body: 'Almost every judgement in menswear is a proportional one. Lapel to shoulder, rise to leg, collar to face. Get the relationships right and the individual pieces stop demanding attention — which is precisely when a man starts to look well dressed rather than well shopped.',
+  },
+  {
+    id: 'knowledge',
+    title: 'Knowledge Creates Confidence',
+    body: 'A client who understands why something works no longer needs me in the room to decide. That is the point. My work is finished when you can walk into any shop in the world and judge what is in front of you on your own terms.',
+  },
+];
+
+const journey = [
+  { n: '01', title: 'Discover', body: 'A conversation before a measurement. Your role, your calendar, your climate, and what you already own that works.' },
+  { n: '02', title: 'Analyse', body: 'Frame, posture and proportion assessed properly — alongside an honest audit of the wardrobe as it stands today.' },
+  { n: '03', title: 'Recommend', body: 'A clear plan: what to commission, what to alter, what to retire, and the order to do it in. Nothing bought at once.' },
+  { n: '04', title: 'Refine', body: 'Fittings, adjustments and the small corrections that separate a garment that fits from one that is genuinely yours.' },
+  { n: '05', title: 'Evolve', body: 'A wardrobe is not a project with an end date. We revisit it as your role, your body and your life change.' },
+];
+---
+
+<Base title="Home" overHero>
+  <!-- ══ 1. Hero ══ -->
+  <section class="hero">
+    <div class="hero__media">
+      <Image
+        src={hero}
+        alt="A tailor working a length of cloth by hand in soft daylight."
+        widths={[720, 1200, 1600, 2200, 2560]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+        quality={82}
+      />
+      <div class="hero__scrim"></div>
+    </div>
+
+    <div class="hero__content wrap wrap--full">
+      <div class="hero__text">
+        <p class="eyebrow hero__eyebrow">Dubai &nbsp;·&nbsp; Luxury Menswear</p>
+        <h1 class="display hero__title">The wearer,<br />before the garment.</h1>
+        <p class="hero__lead">
+          Nearly a decade advising executives and private clients on wardrobe
+          strategy, fit and the craft behind well-made clothing.
+        </p>
+        <div class="btn-row hero__actions">
+          <a class="btn btn--light" href={url('/consultation/')}>Book a Consultation</a>
+          <a class="btn btn--light-ghost" href={url('/about/')}>Explore My Approach</a>
+        </div>
+      </div>
+    </div>
+
+    <a class="hero__scroll" href="#credibility" aria-label="Scroll to content">
+      <span></span>
+    </a>
+  </section>
+
+  <!-- ══ 2. Credibility strip ══ -->
+  <section id="credibility" class="cred">
+    <div class="wrap wrap--full">
+      <ul class="cred__list" data-reveal>
+        {credibility.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ 3. How I Can Help ══ -->
+  <section class="section section--lg">
+    <div class="wrap wrap--full">
+      <header class="head" data-reveal>
+        <p class="eyebrow">How I Can Help</p>
+        <h2 class="h2 head__title">Four ways of working, each beginning with a conversation.</h2>
+      </header>
+
+      <div class="help">
+        {help.map((card, i) => (
+          <article class="help__card" tabindex="0" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+            <span class="help__n">{card.n}</span>
+            <h3 class="h3 help__title">{card.title}</h3>
+            <p class="help__summary">{card.summary}</p>
+            <p class="help__detail">{card.detail}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 4. Principles ══ -->
+  <section class="section section--lg section--tint">
+    <div class="wrap wrap--full">
+      <header class="head" data-reveal>
+        <p class="eyebrow">The Principles I Work By</p>
+        <h2 class="h2 head__title">Four ideas that shape every recommendation I make.</h2>
+      </header>
+
+      <fieldset class="principles" data-reveal>
+        <legend class="visually-hidden">Select a principle to read more</legend>
+
+        {principles.map((p, i) => (
+          <input
+            type="radio"
+            name="principle"
+            id={`p-${p.id}`}
+            class="principles__input visually-hidden"
+            checked={i === 0}
+          />
+        ))}
+
+        <ol class="principles__track">
+          {principles.map((p, i) => (
+            <li class="principles__step">
+              <label class="principles__label" for={`p-${p.id}`}>
+                <span class="principles__n">{String(i + 1).padStart(2, '0')}</span>
+                <span class="principles__name">{p.title}</span>
+              </label>
+            </li>
+          ))}
+        </ol>
+
+        <div class="principles__panels">
+          {principles.map((p) => (
+            <div class="principles__panel">
+              <p class="principles__body">{p.body}</p>
+            </div>
+          ))}
+        </div>
+      </fieldset>
+    </div>
+  </section>
+
+  <!-- ══ 5. About preview ══ -->
+  <section class="section section--lg">
+    <div class="wrap wrap--full">
+      <div class="split">
+        <div class="split__media" data-reveal="image">
+          <div class="frame frame--4x5">
+            <Image
+              src={portrait}
+              alt="Umair Arif in the boutique, considering a rail of finished garments."
+              widths={[480, 800, 1200]}
+              sizes="(min-width: 62rem) 42vw, 92vw"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div class="split__text" data-reveal style="--reveal-delay:120ms">
+          <p class="eyebrow">About</p>
+          <h2 class="h2">Nearly ten years spent learning to listen before measuring.</h2>
+          <p class="lead">
+            I am Umair Arif, a menswear consultant based in Dubai. I began on a
+            shop floor in Lahore in 2016 and now lead a boutique in DIFC, where I
+            advise executives, founders and private clients.
+          </p>
+          <p class="split__body">
+            My work is less about clothing than about the person wearing it —
+            how he lives, what his week actually asks of him, and where his
+            wardrobe is quietly working against him. The garments follow from
+            that.
+          </p>
+          <a class="btn btn--ghost" href={url('/about/')}>Read My Journey</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 6. The Consultation Experience ══ -->
+  <section class="section section--lg section--tint">
+    <div class="wrap wrap--full">
+      <header class="head" data-reveal>
+        <p class="eyebrow">The Consultation Experience</p>
+        <h2 class="h2 head__title">Five stages, taken at a pace that allows for thought.</h2>
+      </header>
+
+      <ol class="journey">
+        {journey.map((step, i) => (
+          <li class="journey__step" data-reveal style={`--reveal-delay:${i * 70}ms`}>
+            <div class="journey__marker" aria-hidden="true">
+              <span class="journey__dot"></span>
+            </div>
+            <div class="journey__content">
+              <span class="journey__n">{step.n}</span>
+              <h3 class="h3 journey__title">{step.title}</h3>
+              <p class="journey__body">{step.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="journey__foot" data-reveal>
+        <a class="btn btn--ghost" href={url('/consultation/')}>What to Expect</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 7. Featured Case Studies ══ -->
+  <section class="section section--lg">
+    <div class="wrap wrap--full">
+      <header class="head" data-reveal>
+        <p class="eyebrow">Case Studies</p>
+        <h2 class="h2 head__title">Three problems worth explaining properly.</h2>
+      </header>
+
+      <div class="grid-3">
+        {cases.map((c, i) => (
+          <StoryCard
+            href={url(`/case-studies/${c.id}/`)}
+            title={c.data.title}
+            standfirst={c.data.standfirst}
+            cover={c.data.cover}
+            coverAlt={c.data.coverAlt}
+            readingTime={caseTimes.get(c.id)}
+            cta="Read Case Study"
+            delay={i * 100}
+          />
+        ))}
+      </div>
+
+      <div class="section__foot" data-reveal>
+        <a class="btn btn--ghost" href={url('/case-studies/')}>Explore All Case Studies</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 8. Journal ══ -->
+  <section class="section section--lg section--tint">
+    <div class="wrap wrap--full">
+      <header class="head" data-reveal>
+        <p class="eyebrow">The Journal</p>
+        <h2 class="h2 head__title">Notes on craft, fit and the reasoning behind both.</h2>
+      </header>
+
+      <div class="grid-3">
+        {posts.map((p, i) => (
+          <StoryCard
+            href={url(`/journal/${p.id}/`)}
+            title={p.data.title}
+            standfirst={p.data.standfirst}
+            cover={p.data.cover}
+            coverAlt={p.data.coverAlt}
+            kicker={p.data.category}
+            date={p.data.date}
+            readingTime={postTimes.get(p.id)}
+            cta="Read Article"
+            delay={i * 100}
+          />
+        ))}
+      </div>
+
+      <div class="section__foot" data-reveal>
+        <a class="btn btn--ghost" href={url('/journal/')}>View All Articles</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 9. Final CTA ══ -->
+  <FinalCta />
+</Base>
+
+<style>
+  /* ── Hero ─────────────────────────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    padding-block: var(--s-11) var(--s-10);
+    color: var(--ivory);
+    isolation: isolate;
+  }
+
+  /* Positive stacking only — a negative z-index layer composites unreliably
+     against an isolated parent. */
+  .hero__media { position: absolute; inset: 0; overflow: hidden; }
+  .hero__media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+
+  /* Two crossed scrims: the horizontal one anchors the text column against a
+     consistent ground whatever the photograph does underneath, while the right
+     side stays open. Kept moderate so a dark photograph keeps its detail. */
+  .hero__scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to right, rgba(14, 13, 12, 0.66) 0%, rgba(14, 13, 12, 0.5) 32%, rgba(14, 13, 12, 0.16) 66%, rgba(14, 13, 12, 0.24) 100%),
+      linear-gradient(to top, rgba(14, 13, 12, 0.42) 0%, rgba(14, 13, 12, 0.12) 42%, rgba(14, 13, 12, 0.08) 70%, rgba(14, 13, 12, 0.24) 100%);
+  }
+  @media (max-width: 48rem) {
+    /* Narrow viewports put type over the full frame — even ground instead. */
+    .hero__scrim {
+      background: linear-gradient(to top, rgba(14, 13, 12, 0.74) 0%, rgba(14, 13, 12, 0.5) 45%, rgba(14, 13, 12, 0.36) 100%);
+    }
+  }
+
+  .hero__content { position: relative; z-index: 1; }
+
+  .hero__text { max-width: 46rem; }
+  .hero__eyebrow { color: color-mix(in oklab, #fff 72%, transparent); }
+
+  .hero__title {
+    margin-top: var(--s-5);
+    font-weight: 300;
+    color: #fff;
+  }
+
+  .hero__lead {
+    margin-top: var(--s-6);
+    max-width: 38ch;
+    font-size: var(--t-lead);
+    line-height: 1.6;
+    color: color-mix(in oklab, #fff 82%, transparent);
+    font-weight: 340;
+  }
+
+  .hero__actions { margin-top: var(--s-8); }
+
+  .hero__scroll {
+    position: absolute;
+    left: 50%;
+    bottom: var(--s-6);
+    translate: -50% 0;
+    width: 1px;
+    height: 3.25rem;
+    overflow: hidden;
+  }
+  .hero__scroll span {
+    display: block;
+    width: 1px;
+    height: 100%;
+    background: color-mix(in oklab, #fff 55%, transparent);
+    animation: trickle 3.4s var(--ease) infinite;
+  }
+  @keyframes trickle {
+    0%       { transform: translateY(-100%); }
+    45%, 100%{ transform: translateY(100%); }
+  }
+  @media (max-width: 48rem) { .hero__scroll { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .hero__scroll span { animation: none; } }
+
+  /* ── Credibility strip ────────────────────────────────────────────────── */
+  .cred { padding-block: var(--s-7); border-bottom: 1px solid var(--rule-soft); }
+
+  .cred__list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--s-4) 0;
+  }
+  .cred__list li {
+    font-size: var(--t-micro);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--charcoal-70);
+    padding-inline: clamp(0.9rem, 2vw, 2.1rem);
+    line-height: 1.5;
+    text-align: center;
+  }
+  .cred__list li + li { border-left: 1px solid var(--rule); }
+
+  @media (max-width: 40rem) {
+    .cred__list { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+    .cred__list li { border-left: 0 !important; padding-inline: 0; }
+  }
+
+  /* ── Section headers ──────────────────────────────────────────────────── */
+  .head { max-width: 30ch; margin-bottom: var(--s-9); }
+  .head__title { margin-top: var(--s-4); }
+
+  .section__foot, .journey__foot { margin-top: var(--s-9); }
+
+  /* ── How I can help ───────────────────────────────────────────────────── */
+  .help {
+    display: grid;
+    gap: 1px;
+    background: var(--rule);
+    border-block: 1px solid var(--rule);
+  }
+  @media (min-width: 48rem) { .help { grid-template-columns: 1fr 1fr; } }
+
+  .help__card {
+    background: var(--ivory);
+    padding: clamp(2rem, 1.2rem + 2.6vw, 3.5rem);
+    display: grid;
+    align-content: start;
+    gap: var(--s-4);
+    transition: background 0.6s var(--ease);
+  }
+  .help__card:hover, .help__card:focus-visible { background: var(--ivory-deep); }
+  .help__card:focus-visible { outline-offset: -2px; }
+
+  .help__n {
+    font-size: var(--t-micro);
+    letter-spacing: 0.18em;
+    color: var(--accent);
+  }
+  .help__title { white-space: pre-line; font-weight: 400; }
+  .help__summary { color: var(--charcoal-70); max-width: 34ch; }
+
+  .help__detail {
+    color: var(--charcoal-70);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    max-width: 42ch;
+    padding-top: var(--s-2);
+    border-top: 1px solid var(--rule);
+  }
+
+  /* Detail is always present for touch, screen readers and keyboards;
+     only pointer devices get the reveal. */
+  @media (hover: hover) and (min-width: 48rem) {
+    .help__detail {
+      opacity: 0;
+      max-height: 0;
+      padding-top: 0;
+      border-top-color: transparent;
+      overflow: hidden;
+      transform: translateY(6px);
+      transition: opacity 0.6s var(--ease), max-height 0.6s var(--ease),
+                  transform 0.6s var(--ease), padding-top 0.6s var(--ease);
+    }
+    .help__card:hover .help__detail,
+    .help__card:focus-visible .help__detail,
+    .help__card:focus-within .help__detail {
+      opacity: 1;
+      max-height: 16rem;
+      padding-top: var(--s-4);
+      border-top-color: var(--rule);
+      transform: none;
+    }
+  }
+
+  /* ── Principles ───────────────────────────────────────────────────────── */
+  .principles { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+
+  .principles__track {
+    list-style: none;
+    display: grid;
+    gap: 1px;
+    background: var(--rule);
+    border-block: 1px solid var(--rule);
+  }
+  @media (min-width: 52rem) { .principles__track { grid-template-columns: repeat(4, 1fr); } }
+
+  .principles__step { background: var(--ivory-deep); }
+
+  .principles__label {
+    display: grid;
+    gap: var(--s-3);
+    padding: var(--s-6) clamp(1rem, 2vw, 1.75rem);
+    cursor: pointer;
+    height: 100%;
+    align-content: start;
+    transition: background 0.5s var(--ease), color 0.5s var(--ease);
+  }
+  .principles__label:hover { background: color-mix(in oklab, var(--ivory) 60%, var(--ivory-deep)); }
+
+  .principles__n {
+    font-size: var(--t-micro);
+    letter-spacing: 0.18em;
+    color: var(--charcoal-25);
+    transition: color 0.5s var(--ease);
+  }
+  .principles__name {
+    font-family: var(--serif);
+    font-size: var(--t-h4);
+    line-height: 1.25;
+    color: var(--charcoal-45);
+    transition: color 0.5s var(--ease);
+  }
+
+  .principles__panels { display: grid; }
+  .principles__panel {
+    grid-area: 1 / 1;
+    padding-top: var(--s-8);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.55s var(--ease), transform 0.55s var(--ease), visibility 0.55s;
+  }
+  .principles__body {
+    max-width: 58ch;
+    font-size: var(--t-lead);
+    line-height: 1.68;
+    color: var(--charcoal-70);
+    font-weight: 340;
+  }
+
+  /* Radio n → highlight label n, show panel n. */
+  .principles__input:nth-of-type(1):checked ~ .principles__track .principles__step:nth-child(1) .principles__label,
+  .principles__input:nth-of-type(2):checked ~ .principles__track .principles__step:nth-child(2) .principles__label,
+  .principles__input:nth-of-type(3):checked ~ .principles__track .principles__step:nth-child(3) .principles__label,
+  .principles__input:nth-of-type(4):checked ~ .principles__track .principles__step:nth-child(4) .principles__label {
+    background: var(--ivory);
+  }
+  .principles__input:nth-of-type(1):checked ~ .principles__track .principles__step:nth-child(1) .principles__name,
+  .principles__input:nth-of-type(2):checked ~ .principles__track .principles__step:nth-child(2) .principles__name,
+  .principles__input:nth-of-type(3):checked ~ .principles__track .principles__step:nth-child(3) .principles__name,
+  .principles__input:nth-of-type(4):checked ~ .principles__track .principles__step:nth-child(4) .principles__name {
+    color: var(--charcoal);
+  }
+  .principles__input:nth-of-type(1):checked ~ .principles__track .principles__step:nth-child(1) .principles__n,
+  .principles__input:nth-of-type(2):checked ~ .principles__track .principles__step:nth-child(2) .principles__n,
+  .principles__input:nth-of-type(3):checked ~ .principles__track .principles__step:nth-child(3) .principles__n,
+  .principles__input:nth-of-type(4):checked ~ .principles__track .principles__step:nth-child(4) .principles__n {
+    color: var(--accent);
+  }
+  .principles__input:nth-of-type(1):checked ~ .principles__panels .principles__panel:nth-child(1),
+  .principles__input:nth-of-type(2):checked ~ .principles__panels .principles__panel:nth-child(2),
+  .principles__input:nth-of-type(3):checked ~ .principles__panels .principles__panel:nth-child(3),
+  .principles__input:nth-of-type(4):checked ~ .principles__panels .principles__panel:nth-child(4) {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  /* Keyboard focus lands on the hidden radio — surface it on the label. */
+  .principles__input:focus-visible ~ .principles__track .principles__label { outline: none; }
+  .principles__input:nth-of-type(1):focus-visible ~ .principles__track .principles__step:nth-child(1) .principles__label,
+  .principles__input:nth-of-type(2):focus-visible ~ .principles__track .principles__step:nth-child(2) .principles__label,
+  .principles__input:nth-of-type(3):focus-visible ~ .principles__track .principles__step:nth-child(3) .principles__label,
+  .principles__input:nth-of-type(4):focus-visible ~ .principles__track .principles__step:nth-child(4) .principles__label {
+    outline: 1.5px solid var(--charcoal);
+    outline-offset: -3px;
+  }
+
+  /* ── About split ──────────────────────────────────────────────────────── */
+  .split { display: grid; gap: var(--s-8); align-items: center; }
+  @media (min-width: 62rem) {
+    .split { grid-template-columns: 0.92fr 1fr; gap: clamp(3rem, 6vw, 7rem); }
+  }
+  .split__text { display: grid; gap: var(--s-5); justify-items: start; max-width: 40rem; }
+  .split__text .btn { margin-top: var(--s-3); }
+  .split__body { color: var(--charcoal-70); max-width: 46ch; }
+
+  /* ── Journey timeline ─────────────────────────────────────────────────── */
+  .journey { list-style: none; display: grid; }
+
+  .journey__step {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    gap: var(--s-5);
+    position: relative;
+    padding-bottom: var(--s-8);
+  }
+  @media (min-width: 62rem) {
+    .journey__step { grid-template-columns: 12rem 1fr; gap: clamp(2rem, 5vw, 5rem); }
+  }
+
+  /* The hairline that runs the length of the timeline. */
+  .journey__marker { position: relative; display: flex; justify-content: center; }
+  .journey__marker::before {
+    content: '';
+    position: absolute;
+    top: 0.55rem;
+    bottom: calc(-1 * var(--s-8));
+    width: 1px;
+    background: var(--rule);
+  }
+  .journey__step:last-child .journey__marker::before { display: none; }
+
+  .journey__dot {
+    position: relative;
+    z-index: 1;
+    width: 7px; height: 7px;
+    margin-top: 0.35rem;
+    border-radius: 50%;
+    background: var(--ivory-deep);
+    box-shadow: 0 0 0 1px var(--charcoal-25);
+    transition: background 0.6s var(--ease), box-shadow 0.6s var(--ease);
+  }
+  .journey__step.is-in .journey__dot { background: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+
+  .journey__content { display: grid; gap: var(--s-2); padding-bottom: var(--s-2); }
+  .journey__n {
+    font-size: var(--t-micro);
+    letter-spacing: 0.18em;
+    color: var(--charcoal-45);
+  }
+  .journey__title { font-weight: 400; }
+  .journey__body { color: var(--charcoal-70); max-width: 52ch; margin-top: var(--s-1); }
+
+  /* ── Card grids ───────────────────────────────────────────────────────── */
+  .grid-3 { display: grid; gap: var(--s-8) var(--s-6); }
+  @media (min-width: 40rem) { .grid-3 { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 62rem) { .grid-3 { grid-template-columns: repeat(3, 1fr); gap: var(--s-9) clamp(1.5rem, 3vw, 3rem); } }
+</style>

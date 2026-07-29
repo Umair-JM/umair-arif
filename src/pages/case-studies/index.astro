@@ -1,0 +1,159 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { readingTime, formatDate, url } from '../../lib/site';
+
+import heroArchive from '../../assets/images/hero-archive.jpg';
+
+const studies = (await getCollection('caseStudies')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<Base
+  title="Case Studies"
+  description="An editorial archive of menswear consulting work — the problem, the observation, the analysis, the decision and what was learned. By Umair Arif, Dubai."
+  overHero
+>
+  <PageHero eyebrow="Case Studies" image={heroArchive} alt="Garments hanging in a quiet, warmly lit room." height="short">
+    Problems worth<br />explaining properly.
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap wrap--full">
+      <p class="intro" data-reveal>
+        Each study follows the same structure — challenge, observation, analysis,
+        decision, outcome and the lesson that carried forward. Names and
+        identifying details are always withheld.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--lg" style="padding-top:0">
+    <div class="wrap wrap--full">
+      <ol class="archive">
+        {studies.map((s, i) => (
+          <li class="entry" data-reveal="image" style={`--reveal-delay:${Math.min(i, 3) * 80}ms`}>
+            <a href={url(`/case-studies/${s.id}/`)} class="entry__link">
+              <div class="entry__media">
+                <div class="frame frame--4x3">
+                  <Image
+                    src={s.data.cover}
+                    alt={s.data.coverAlt}
+                    widths={[480, 800, 1200, 1400]}
+                    sizes="(min-width: 62rem) 46vw, 92vw"
+                    loading={i < 2 ? 'eager' : 'lazy'}
+                  />
+                </div>
+              </div>
+
+              <div class="entry__text">
+                <p class="entry__meta">
+                  <span>{formatDate(s.data.date)}</span>
+                  <span>{readingTime(s.body ?? '')}</span>
+                </p>
+                <h2 class="h2 entry__title">{s.data.title}</h2>
+                <p class="entry__standfirst">{s.data.standfirst}</p>
+
+                <dl class="entry__pre">
+                  <div>
+                    <dt>Challenge</dt>
+                    <dd>{s.data.challenge}</dd>
+                  </div>
+                  <div>
+                    <dt>Key Lesson</dt>
+                    <dd>{s.data.lesson}</dd>
+                  </div>
+                </dl>
+
+                <span class="entry__cta">Read Case Study</span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <FinalCta />
+</Base>
+
+<style>
+  .intro {
+    font-size: var(--t-lead);
+    line-height: 1.66;
+    color: var(--charcoal-70);
+    max-width: 56ch;
+    font-weight: 340;
+  }
+
+  /* ── Archive ─────────────────────────────────────────────────────────── */
+  .archive { list-style: none; display: grid; gap: var(--section-y); }
+
+  .entry__link { display: grid; gap: var(--s-7); align-items: center; }
+  @media (min-width: 62rem) {
+    .entry__link { grid-template-columns: 1fr 1fr; gap: clamp(3rem, 6vw, 6rem); }
+    /* Alternate the photograph left and right down the archive. */
+    .entry:nth-child(even) .entry__media { order: 2; }
+  }
+
+  .entry__text { display: grid; gap: var(--s-4); max-width: 40rem; }
+
+  .entry__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9em;
+    font-size: var(--t-micro);
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--charcoal-45);
+  }
+  .entry__meta span + span { position: relative; padding-left: 0.9em; }
+  .entry__meta span + span::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 50%;
+    width: 3px; height: 1px;
+    background: var(--charcoal-25);
+  }
+
+  .entry__title { font-weight: 400; }
+  .entry__standfirst { color: var(--charcoal-70); max-width: 48ch; }
+
+  .entry__pre {
+    display: grid;
+    gap: var(--s-4);
+    margin-top: var(--s-3);
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--rule);
+  }
+  .entry__pre dt {
+    font-size: var(--t-micro);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5em;
+  }
+  .entry__pre dd {
+    margin: 0;
+    color: var(--charcoal-70);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    max-width: 52ch;
+  }
+
+  .entry__cta {
+    display: inline-block;
+    margin-top: var(--s-3);
+    width: fit-content;
+    font-size: var(--t-small);
+    letter-spacing: 0.05em;
+    padding-bottom: 0.35em;
+    border-bottom: 1px solid var(--charcoal-25);
+    transition: border-color 0.45s var(--ease);
+  }
+  .entry__link:hover .entry__cta { border-bottom-color: var(--charcoal); }
+</style>
