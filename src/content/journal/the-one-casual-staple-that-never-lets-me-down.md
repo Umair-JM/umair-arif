@@ -8,7 +8,7 @@ coverAlt: A pair of brown leather shoes resting on a folded newspaper.
 ---
 
 There is something about a well-made loafer that instantly elevates an outfit.
-It is the balance between sophistication and ease — refined without effort.
+It is the balance between sophistication and ease, refined without effort.
 
 ## Why it earns its place
 
@@ -34,7 +34,7 @@ most exciting to buy.
 
 For most men building deliberately, a dark brown leather penny or horsebit in a
 clean last will out-earn almost anything else in the rotation. Suede is the
-second purchase, not the first — it is more beautiful and less versatile, which
+second purchase, not the first. It is more beautiful and less versatile, which
 is the correct order for those two facts.
 
 The one place I would not send a loafer is genuine business formality. With a

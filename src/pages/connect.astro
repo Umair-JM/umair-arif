@@ -12,7 +12,7 @@ const formEndpoint = '';
 
 <Base
   title="Connect"
-  description="Get in touch with Umair Arif — luxury menswear consultant, Dubai. Enquiries, consultations and conversations."
+  description="Get in touch with Umair Arif, luxury menswear consultant in Dubai. Enquiries, consultations and conversations."
 >
   <section class="connect">
     <div class="wrap wrap--full">
@@ -234,7 +234,7 @@ const formEndpoint = '';
         return;
       }
 
-      // No form endpoint configured — compose the enquiry in the visitor's
+      // No form endpoint configured, so compose the enquiry in the visitor's
       // own mail client so the page works with no backend at all.
       const mailto = form.dataset.mailto;
       if (mailto) {
@@ -242,8 +242,8 @@ const formEndpoint = '';
         const get = (n: string) =>
           (form.elements.namedItem(n) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement)?.value ?? '';
 
-        const subject = `Enquiry — ${get('subject')}`;
-        const body = `${get('message')}\n\n—\n${get('name')}\n${get('email')}`;
+        const subject = `Enquiry: ${get('subject')}`;
+        const body = `${get('message')}\n\n${get('name')}\n${get('email')}`;
         location.href = `mailto:${mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         setNote('Opening your mail application…');
       }

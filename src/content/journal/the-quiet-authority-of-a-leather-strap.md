@@ -18,9 +18,7 @@ A good leather-strap watch is one of them.
 
 It does not compete for attention. It settles naturally into the overall look.
 
-The warmth of the leather, the softer profile against the wrist, the
-understated dial — all of it contributes to a calmer and more refined visual
-language than a bracelet in polished steel, which reflects light and pulls the
+The warmth of the leather, the softer profile against the wrist, the understated dial. All of it contributes to a calmer and more refined visual language than a bracelet in polished steel, which reflects light and pulls the
 eye every time the hand moves.
 
 There is also a straightforward material logic. Leather sits closer to the
@@ -31,8 +29,7 @@ recognise.
 
 ## Where I would place it
 
-With tailoring, almost always. A brown strap with brown shoes, a black strap
-with black — not because the rule is sacred, but because the eye reads leather
+With tailoring, almost always. A brown strap with brown shoes, a black strap with black. Not because the rule is sacred, but because the eye reads leather
 against leather as intentional.
 
 Where I would not insist on it: a steel sports watch has its own honesty, and a

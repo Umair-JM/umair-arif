@@ -1,6 +1,6 @@
 ---
 title: Do You Have a Summer Body and a Winter Body?
-standfirst: A question I never expected to ask my clients — and the reason I no longer cut every garment to its absolute limit.
+standfirst: A question I never expected to ask my clients, and the reason I no longer cut every garment to its absolute limit.
 date: 2026-07-01
 category: Fit & Proportion
 cover: ../../assets/images/journal-ease.jpg
@@ -33,7 +33,7 @@ hydration, eating habits, routines and social calendars that shift with the
 seasons. In this climate, hydration alone accounts for more variation than most
 people expect.
 
-Even subtle variations in body proportion change how a garment feels — and a
+Even subtle variations in body proportion change how a garment feels, and a
 garment that feels wrong is a garment that stays in the wardrobe, regardless of
 how well it was made.
 
@@ -57,7 +57,7 @@ all.
 ## Where I set it
 
 Not everywhere, and not by default. Ease is placed deliberately: through the
-waist and seat, across the upper back, and at the trouser thigh — the points
+waist and seat, across the upper back, and at the trouser thigh. Those are the points
 where a body actually changes and moves.
 
 The shoulder, the collar and the balance stay exact. Those are the lines that

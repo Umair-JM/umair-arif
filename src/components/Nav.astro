@@ -1,7 +1,7 @@
 ---
 import { nav, site, url } from '../lib/site';
 const { pathname } = Astro.url;
-// `true` on pages whose hero is full-bleed imagery — nav starts transparent & light.
+// `true` on pages whose hero is full-bleed imagery, so the nav starts transparent & light.
 const { overHero = false } = Astro.props;
 // Compare against based paths: pathname already carries the base prefix.
 const isCurrent = (href: string) => {
@@ -12,7 +12,7 @@ const isCurrent = (href: string) => {
 
 <header class="nav" class:list={[{ 'nav--over-hero': overHero }]} data-nav>
   <div class="nav__inner wrap wrap--full">
-    <a href={url('/')} class="nav__mark" aria-label={`${site.name} — home`}>
+    <a href={url('/')} class="nav__mark" aria-label={`${site.name}, home`}>
       <span class="nav__name">{site.name}</span>
       <span class="nav__role">{site.role}</span>
     </a>
@@ -75,7 +75,7 @@ const isCurrent = (href: string) => {
   .nav--over-hero:not(.is-stuck) .nav__role { color: color-mix(in oklab, #fff 66%, transparent); }
   .nav--over-hero:not(.is-stuck) .nav__links a::after { background: color-mix(in oklab, #fff 60%, transparent); }
 
-  /* Hide on scroll-down, reveal on scroll-up — keeps the reading field clear. */
+  /* Hide on scroll-down, reveal on scroll-up, which keeps the reading field clear. */
   .nav.is-hidden { transform: translateY(-100%); }
 
   .nav__inner {
@@ -248,7 +248,7 @@ const isCurrent = (href: string) => {
     }
   });
 
-  // Desktop breakpoint reclaims the inline nav — drop the overlay so focus isn't trapped.
+  // Desktop breakpoint reclaims the inline nav, so drop the overlay so focus isn't trapped.
   matchMedia('(min-width: 62rem)').addEventListener('change', (e) => {
     if (e.matches) setOpen(false);
   });

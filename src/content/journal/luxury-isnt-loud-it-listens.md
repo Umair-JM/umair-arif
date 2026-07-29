@@ -1,5 +1,5 @@
 ---
-title: Luxury Isn't Loud — It Listens
+title: Luxury Is Not Loud. It Listens
 standfirst: You do not sell a luxury suit. You sell an understanding of lifestyle, preferences, aspirations, and the subtle discomforts many clients cannot articulate.
 date: 2026-03-25
 category: Philosophy
@@ -13,8 +13,8 @@ something that is rarely discussed in our industry.
 Bain & Company report that 91% of luxury consumers say personalisation is a key
 factor in their purchasing decisions.
 
-In years of working with high-end clientele — from chief executives to global
-expatriates in Dubai — I have seen this proven again and again. It is never
+In years of working with high-end clientele, from chief executives to global
+expatriates in Dubai, I have seen this proven again and again. It is never
 just about the fabric or the fit.
 
 It is about how you listen.

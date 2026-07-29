@@ -16,7 +16,7 @@ const categories = ['All', ...new Set(posts.map((p) => p.data.category))];
 
 <Base
   title="Journal"
-  description="Notes on craftsmanship, fit, fabric and wardrobe strategy — written by Umair Arif, luxury menswear consultant in Dubai."
+  description="Notes on craftsmanship, fit, fabric and wardrobe strategy, written by Umair Arif, luxury menswear consultant in Dubai."
 >
   <!-- Masthead -->
   <header class="masthead">
@@ -26,8 +26,8 @@ const categories = ['All', ...new Set(posts.map((p) => p.data.category))];
         Notes on craft, fit,<br />and the reasoning behind both.
       </h1>
       <p class="masthead__lead" data-reveal style="--reveal-delay:120ms">
-        Written for clients and for other menswear professionals. No selling —
-        just the explanations I would give across a table.
+        Written for clients and for other menswear professionals. No selling.
+        Just the explanations I would give across a table.
       </p>
     </div>
   </header>
@@ -245,7 +245,7 @@ const categories = ['All', ...new Set(posts.map((p) => p.data.category))];
 
 <script>
   // Client-side filter + search over the already-rendered cards. No index,
-  // no dependency — the archive is small enough that this stays instant.
+  // no dependency, because the archive is small enough that this stays instant.
   const init = () => {
     const list = document.querySelector<HTMLElement>('[data-list]');
     if (!list) return;

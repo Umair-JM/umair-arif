@@ -30,9 +30,7 @@ The difference was never the suit. It was the substance behind it.
 
 ## What a suit can and cannot do
 
-A well-made suit can refine your proportions. It can enhance your presence. It
-can remove distractions — the pulling, the twisting, the slight wrongness that
-draws the eye and holds it.
+A well-made suit can refine your proportions. It can enhance your presence. It can remove distractions: the pulling, the twisting, the slight wrongness that draws the eye and holds it.
 
 That is not nothing. Removing distraction is most of what good tailoring is
 for, and it is why fit matters more than any other single variable.
@@ -47,8 +45,7 @@ preparation, humility, or authenticity.
 It changes what I am actually being asked for.
 
 When a client tells me he wants to feel more confident, the useful response is
-rarely a more expensive cloth. It is usually a wardrobe that stops demanding
-his attention — clothes that fit well enough to be forgotten, in combinations
+rarely a more expensive cloth. It is usually a wardrobe that stops demanding his attention. Clothes that fit well enough to be forgotten, in combinations
 he does not have to think about at seven in the morning.
 
 Confidence, in practice, is often just the absence of a hundred small

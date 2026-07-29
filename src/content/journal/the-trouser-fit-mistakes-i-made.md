@@ -10,16 +10,15 @@ coverAlt: A man in tailored trousers photographed against a plain wall.
 Style is a journey of learning, unlearning and refining. Like most of us, I
 have been through it.
 
-**2012.** Loose, long, and overwhelming. The trousers lacked structure, draped
-excessively and drowned my silhouette. There was cloth pooling over the shoe
-and nothing holding the line.
+In 2012 it was loose, long and overwhelming. The trousers lacked structure,
+draped excessively and drowned my silhouette. There was cloth pooling over the
+shoe and nothing holding the line.
 
-**2017.** Overcorrected. I went too slim. The trousers clung to my legs,
+By 2017 I had overcorrected and gone too slim. The trousers clung to my legs,
 restricted movement and broke the natural drape that formalwear depends on.
 
-**2021.** Balance. A timeless fit with a modern touch — trousers that drape
-naturally over the shoe, maintain proportion and allow movement. Neither baggy
-nor skinny. Structured elegance.
+By 2021 I had found the balance. Trousers that drape naturally over the shoe,
+hold their proportion and allow movement. Neither baggy nor skinny.
 
 ## Why skinny trousers do not belong in formalwear
 
@@ -27,7 +26,7 @@ nor skinny. Structured elegance.
 - They read as chinos or jeans rather than classic formal trousers, which
   quietly undermines the jacket above them.
 - They fail to drape over the shoe profile properly, which disrupts the line
-  from knee to floor — the longest uninterrupted line in the outfit.
+  from knee to floor, which is the longest uninterrupted line in the outfit.
 
 ## What I look at instead
 
@@ -35,8 +34,8 @@ Not the circumference. The behaviour.
 
 The thigh should have enough room that the cloth hangs from the seat rather
 than resting on the leg. The knee should not be traced. The hem should meet the
-shoe with a single soft break, or none at all if the trouser is cut clean —
-both are correct, and both depend on the rise being right first.
+shoe with a single soft break, or none at all if the trouser is cut clean.
+Both are correct, and both depend on the rise being right first.
 
 Rise is the variable almost everyone ignores. A trouser worn below its natural
 position will never drape correctly no matter how the leg is cut, because the
@@ -48,4 +47,4 @@ A well-tailored trouser should enhance your stance, move with ease and
 complement your shoes. It is not about how tightly it fits. It is about how
 well it drapes.
 
-A tailored fit beats a tight fit — always.
+A tailored fit beats a tight fit, always.

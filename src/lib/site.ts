@@ -28,7 +28,7 @@ export const nav = [
   { label: 'Connect',       href: '/connect/' },
 ] as const;
 
-/** ~200 wpm, rounded up — matches how the reading-time chips read on the cards. */
+/** ~200 wpm, rounded up, matching how the reading-time chips read on the cards. */
 export const readingTime = (body: string) =>
   `${Math.max(1, Math.ceil(body.trim().split(/\s+/).length / 200))} min read`;
 

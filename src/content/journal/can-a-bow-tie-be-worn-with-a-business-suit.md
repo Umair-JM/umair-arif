@@ -50,7 +50,7 @@ Neither combination is impossible. But each tells a different story.
 ## The practical answer
 
 For a wedding, in a business suit, a bow tie will read as a deliberate choice
-rather than an error — provided the rest of the outfit supports it. A softer
+rather than an error, provided the rest of the outfit supports it. A softer
 shirt collar cut for a bow. Proportions that suit the wearer's face and frame.
 No competing pattern at the pocket.
 
@@ -58,7 +58,7 @@ What it will not do is read as traditional formality, because it is not that.
 It is something else, chosen knowingly.
 
 > Understanding the *why* does not limit your style. It gives you the
-> confidence to make informed choices — whether you follow tradition or
+> confidence to make informed choices, whether you follow tradition or
 > intentionally depart from it.
 
 That, to me, is the difference between rules and understanding. Rules tell you

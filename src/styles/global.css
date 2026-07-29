@@ -2,7 +2,7 @@
 @import '@fontsource-variable/inter';
 
 /* ==========================================================================
-   Umair Arif — design system
+   Umair Arif design system
    Quiet luxury: warm ivory, charcoal, one restrained accent. Space is the
    primary design element; type carries the hierarchy; motion is almost absent.
    ========================================================================== */
@@ -27,7 +27,7 @@
   --serif: 'Cormorant Garamond Variable', 'Canela', 'Ivy Presto', Georgia, 'Times New Roman', serif;
   --sans:  'Inter Variable', 'Neue Haas Grotesk', 'Helvetica Now', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
 
-  /* Fluid scale — 360px → 1600px viewport */
+  /* Fluid scale, 360px → 1600px viewport */
   --t-display: clamp(2.75rem, 1.35rem + 6.2vw, 7rem);
   --t-h1:      clamp(2.35rem, 1.35rem + 4.4vw, 5rem);
   --t-h2:      clamp(1.95rem, 1.3rem + 2.9vw, 3.5rem);
@@ -60,7 +60,7 @@
   --s-11: 8rem;
   --s-12: 10rem;
 
-  /* Section rhythm — the site breathes here */
+  /* Section rhythm. The site breathes here */
   --section-y:    clamp(5rem, 3rem + 9vw, 11rem);
   --section-y-lg: clamp(7rem, 3.5rem + 13vw, 15rem);
 
@@ -202,7 +202,7 @@ a {
 .prose blockquote p { color: inherit; font-size: inherit; }
 .prose hr { margin: 3em 0; height: 1px; border: 0; background: var(--rule); }
 
-/* Pull quote — used to break long biography passages */
+/* Pull quote, used to break long biography passages */
 .pullquote {
   font-family: var(--serif);
   font-size: clamp(1.65rem, 1.1rem + 2.3vw, 2.85rem);
@@ -306,8 +306,7 @@ a:hover > .frame img,
 .card:hover .frame img { transform: scale(1.028); }
 
 /* --- Reveal on scroll ----------------------------------------------------- */
-/* Gated on `.js`, set by a blocking inline script in <head>. Without JS —
-   or if the bundle fails to load — every element renders normally instead of
+/* Gated on `.js`, set by a blocking inline script in <head>. Without JS, or if the bundle fails to load, every element renders normally instead of
    sitting invisibly at opacity 0 forever. */
 .js [data-reveal] {
   opacity: 0;
@@ -318,7 +317,7 @@ a:hover > .frame img,
 }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
 
-/* Image reveal — the photograph settles rather than pops */
+/* Image reveal: the photograph settles rather than pops */
 .js [data-reveal='image'] { transform: translateY(26px) scale(1.012); }
 .js [data-reveal='image'].is-in { transform: none; }
 

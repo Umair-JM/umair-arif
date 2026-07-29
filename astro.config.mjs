@@ -6,7 +6,7 @@ export default defineConfig({
   // delete `base` — every internal link goes through url() in src/lib/site.ts,
   // so nothing else needs touching.
   site: 'https://umair-jm.github.io',
-  base: '/umair-arif',
+  base: '/Portfolio-project',
   trailingSlash: 'always',
   integrations: [sitemap()],
   image: {

@@ -20,7 +20,7 @@ const all = (await getCollection('journal')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
 
-// Same category first, then most recent — always fill to three.
+// Same category first, then most recent, always filling to three.
 const related = [
   ...all.filter((p) => p.id !== entry.id && p.data.category === d.category),
   ...all.filter((p) => p.id !== entry.id && p.data.category !== d.category),
@@ -194,7 +194,7 @@ const related = [
 </style>
 
 <script>
-  // Reading progress across the article body only — not the whole document,
+  // Reading progress across the article body only, not the whole document,
   // so the bar completes when the reading does, not at the page footer.
   const init = () => {
     const bar = document.querySelector<HTMLElement>('[data-progress]');

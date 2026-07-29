@@ -44,7 +44,7 @@ const help = [
     title: 'Personal Image &\nExecutive Dressing',
     summary: 'Presence built deliberately, for rooms where you are read before you speak.',
     detail:
-      'We establish what your position, industry and daily calendar actually require — then build a way of dressing that carries it without effort or announcement.',
+      'We establish what your position, industry and daily calendar actually require, then build a way of dressing that carries it without effort or announcement.',
   },
   {
     n: '02',
@@ -58,7 +58,7 @@ const help = [
     title: 'Fit, Colour &\nBody Analysis',
     summary: 'Proportion read from your frame, not from a size on a label.',
     detail:
-      'Shoulder line, balance, rise and drape — assessed on your body and translated into specifications a tailor can work from. Colour chosen to sit with you rather than against you.',
+      'Shoulder line, balance, rise and drape, all assessed on your body and translated into specifications a tailor can work from. Colour chosen to sit with you rather than against you.',
   },
   {
     n: '04',
@@ -83,7 +83,7 @@ const principles = [
   {
     id: 'proportion',
     title: 'Proportion & Balance',
-    body: 'Almost every judgement in menswear is a proportional one. Lapel to shoulder, rise to leg, collar to face. Get the relationships right and the individual pieces stop demanding attention — which is precisely when a man starts to look well dressed rather than well shopped.',
+    body: 'Almost every judgement in menswear is a proportional one. Lapel to shoulder, rise to leg, collar to face. Get the relationships right and the individual pieces stop demanding attention, which is precisely when a man starts to look well dressed rather than well shopped.',
   },
   {
     id: 'knowledge',
@@ -94,7 +94,7 @@ const principles = [
 
 const journey = [
   { n: '01', title: 'Discover', body: 'A conversation before a measurement. Your role, your calendar, your climate, and what you already own that works.' },
-  { n: '02', title: 'Analyse', body: 'Frame, posture and proportion assessed properly — alongside an honest audit of the wardrobe as it stands today.' },
+  { n: '02', title: 'Analyse', body: 'Frame, posture and proportion assessed properly, alongside an honest audit of the wardrobe as it stands today.' },
   { n: '03', title: 'Recommend', body: 'A clear plan: what to commission, what to alter, what to retire, and the order to do it in. Nothing bought at once.' },
   { n: '04', title: 'Refine', body: 'Fittings, adjustments and the small corrections that separate a garment that fits from one that is genuinely yours.' },
   { n: '05', title: 'Evolve', body: 'A wardrobe is not a project with an end date. We revisit it as your role, your body and your life change.' },
@@ -235,7 +235,7 @@ const journey = [
             advise executives, founders and private clients.
           </p>
           <p class="split__body">
-            My work is less about clothing than about the person wearing it —
+            My work is less about clothing than about the person wearing it:
             how he lives, what his week actually asks of him, and where his
             wardrobe is quietly working against him. The garments follow from
             that.
@@ -351,7 +351,7 @@ const journey = [
     isolation: isolate;
   }
 
-  /* Positive stacking only — a negative z-index layer composites unreliably
+  /* Positive stacking only. A negative z-index layer composites unreliably
      against an isolated parent. */
   .hero__media { position: absolute; inset: 0; overflow: hidden; }
   .hero__media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
@@ -367,7 +367,7 @@ const journey = [
       linear-gradient(to top, rgba(14, 13, 12, 0.42) 0%, rgba(14, 13, 12, 0.12) 42%, rgba(14, 13, 12, 0.08) 70%, rgba(14, 13, 12, 0.24) 100%);
   }
   @media (max-width: 48rem) {
-    /* Narrow viewports put type over the full frame — even ground instead. */
+    /* Narrow viewports put type over the full frame, so use an even ground instead. */
     .hero__scrim {
       background: linear-gradient(to top, rgba(14, 13, 12, 0.74) 0%, rgba(14, 13, 12, 0.5) 45%, rgba(14, 13, 12, 0.36) 100%);
     }
@@ -595,7 +595,7 @@ const journey = [
     transform: none;
   }
 
-  /* Keyboard focus lands on the hidden radio — surface it on the label. */
+  /* Keyboard focus lands on the hidden radio, so surface it on the label. */
   .principles__input:focus-visible ~ .principles__track .principles__label { outline: none; }
   .principles__input:nth-of-type(1):focus-visible ~ .principles__track .principles__step:nth-child(1) .principles__label,
   .principles__input:nth-of-type(2):focus-visible ~ .principles__track .principles__step:nth-child(2) .principles__label,
