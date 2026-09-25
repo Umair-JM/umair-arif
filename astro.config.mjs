@@ -5,7 +5,7 @@ export default defineConfig({
   // GitHub Pages project site. On a custom domain, set site to the domain and
   // delete `base` — every internal link goes through url() in src/lib/site.ts,
   // so nothing else needs touching.
-  site: 'https://umair-jm.github.io',
+  site: 'https://umairjmanj.github.io',
   base: '/Portfolio-project',
   trailingSlash: 'always',
   integrations: [sitemap()],
